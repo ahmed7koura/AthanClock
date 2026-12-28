@@ -53,14 +53,21 @@ h1{margin:0;font-weight:600}
 .ev b{display:block;font-size:20px;font-weight:600;line-height:1.2}.ev small{font-size:16px;line-height:1.4}.ev i{font-style:normal;font-size:20px;font-weight:600;color:var(--brass);white-space:nowrap}
 /* quran */
 #list{left:44px;top:184px;width:992px;height:340px;display:flex;gap:24px}
-#list button{flex:1;position:relative;border:1px solid var(--brass);background:var(--panel);outline:1px solid var(--line);outline-offset:-7px;padding:12px;text-align:center}
-#list button.on{background:var(--green);color:#fff;outline-color:var(--gold)}
-#list .ar{display:block;font-size:76px;font-weight:700;line-height:1.35}#list b{display:block;font-size:34px;font-weight:600;line-height:1.2}#list small{display:block;font-size:19px;line-height:1.4;margin-top:4px}
 #kahf{left:728px;top:626px;width:304px;height:56px;border:1px solid var(--gold);outline:1px solid var(--green);background:var(--green);color:#fff;font-size:21px;font-weight:600;padding:0}
 #kahf:active{background:#3c5b53}.fri .row{height:63px}.fri .row .t{font-size:35px}
-#files{width:420px;margin:12px auto 0;border-top:1px solid var(--line);text-align:left}
-#files div{display:flex;align-items:center;height:46px;border-bottom:1px solid var(--line);font-size:19px}#files b{font-weight:600;width:124px}#files span{flex:1;font-size:17px;white-space:nowrap}#files .no{color:#8A3324}
-#files button{height:44px;width:124px;border:0;background:transparent;color:var(--brass);font-size:18px;font-weight:600;text-align:right;padding:0;text-decoration:underline;text-underline-offset:4px}
+#kahf{display:flex;align-items:center;justify-content:center;gap:14px}#kahf .ar{font-size:27px;line-height:1}
+.row .only{font-size:31px;font-weight:700;line-height:1.2}.row .big{font-size:26px}
+#gear{left:44px;top:716px;width:52px;height:52px;border:1px solid var(--brass);background:var(--panel);display:flex;align-items:center;justify-content:center;padding:0}
+#list{cursor:default}#list .card{flex:1;position:relative;border:1px solid var(--brass);background:var(--panel);outline:1px solid var(--line);outline-offset:-7px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ink)}
+#list .card.on{background:var(--green);color:#fff;outline-color:var(--gold)}#list .pp{width:108px;height:108px;border:0;background:transparent;padding:0;margin-top:12px}
+#set .col{position:absolute;top:182px;width:478px}#set h2{margin:0 0 6px;font-size:23px;font-weight:600;line-height:1.3}
+.ln{display:flex;align-items:center;gap:10px;height:50px;border-top:1px solid var(--hair);font-size:19px}.ln:last-child{border-bottom:1px solid var(--hair)}
+.ln b{font-weight:600}.ln .st{flex:1;font-size:17px;white-space:nowrap}.ln .no{color:#8A3324}
+.lk{height:46px;min-width:46px;border:0;background:transparent;color:var(--brass);font-size:18px;font-weight:600;padding:0 4px;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.seg{display:flex;border:1px solid var(--brass);margin-left:auto}.seg button{height:44px;min-width:84px;border:0;background:var(--panel);font-size:18px;font-weight:600}.seg button+button{border-left:1px solid var(--brass)}.seg button[aria-pressed=true]{background:var(--green);color:#fff}
+#city{flex:1;min-width:0;height:48px;border:1px solid var(--brass);border-radius:0;background:var(--panel);color:var(--ink);font:500 19px 'El Messiri',Georgia,serif;padding:0 12px;-webkit-user-select:text;user-select:text;-webkit-appearance:none}
+#hits{position:absolute;left:0;right:0;z-index:3;background:var(--panel);border:1px solid var(--brass)}#hits button{display:block;width:100%;height:48px;border:0;border-bottom:1px solid var(--hair);background:transparent;text-align:left;padding:0 12px;font-size:18px}
+#calc .ln{height:45px}#calc .nm{width:150px}#calc .tm{flex:1;font-size:22px;font-weight:600}#calc .sq{height:43px;width:46px;border-width:0 1px}#calc .ad{width:62px;text-align:center;font-size:17px;white-space:nowrap}
 #hadith{z-index:4}
 #player{left:44px;top:548px;width:992px;height:210px;background:var(--green);color:#fff;padding:22px 30px 14px;display:flex;flex-direction:column;justify-content:space-between;outline:1px solid var(--gold);outline-offset:-7px}
 #player .o{width:132px;height:50px;border:1px solid var(--gold);background:transparent;font-size:18px;font-weight:600}#player .o.on{background:var(--panel);color:var(--green)}
@@ -80,6 +87,7 @@ h1{margin:0;font-weight:600}
   <div class="abs" id="mid"><h1 id="time"></h1><div id="lab"></div><div id="left"></div></div>
   <div class="abs" id="dates"></div>
   <div class="abs" id="rows"></div>
+  <button class="abs" id="gear" data-go="set" aria-label="Settings"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 8H15M23 8H27M3 22H7M15 22H27"/><circle cx="19" cy="8" r="4"/><circle cx="11" cy="22" r="4"/></svg></button>
   <div class="abs" id="nav"><button class="btn" data-go="cal">Calendar</button><button class="btn" data-go="quran" id="navq">Qur’an</button><button class="btn" id="nava">AirPlay</button></div>
   <button class="abs" id="kahf" hidden></button>
 </section>
@@ -109,7 +117,7 @@ h1{margin:0;font-weight:600}
   <svg class="art" data-art="cal" width="1080" height="810" viewBox="0 0 1080 810" aria-hidden="true"></svg>
   <div class="abs" style="left:44px;right:44px;top:42px;height:74px;display:flex;align-items:center;gap:12px">
     <h1 style="font-size:36px">Qur’an</h1><div class="ar" style="font-size:36px;font-weight:700;color:var(--brass);margin-left:12px">القرآن الكريم</div>
-    <button class="btn" id="tofiles" style="margin-left:auto">Audio files</button><button class="btn" data-go="clock">Back to clock</button>
+    <button class="btn" data-go="set" style="margin-left:auto">Settings</button><button class="btn" data-go="clock">Back to clock</button>
   </div>
   <div class="abs" id="list"></div>
   <div class="abs" id="player">
@@ -118,13 +126,36 @@ h1{margin:0;font-weight:600}
       <button class="o" id="over">Start over</button>
       <div style="display:flex;align-items:center;gap:10px">
         <button class="i" id="back" style="width:66px;font-size:18px;font-weight:600" aria-label="Back 30 seconds">−30 s</button>
-        <button id="play" aria-label="Play" style="position:relative;width:84px;height:84px;border:0;background:transparent;color:var(--green);padding:0"></button>
+        <div style="width:24px"></div>
         <button class="i" id="fwd" style="width:66px;font-size:18px;font-weight:600" aria-label="Forward 30 seconds">+30 s</button>
       </div>
       <button class="o" id="air">AirPlay</button>
     </div>
     <div id="qmsg" style="font-size:16px;line-height:1.3;text-align:center"></div>
   </div>
+</section>
+
+<section class="screen" id="set" hidden>
+  <svg class="art" data-art="cal" width="1080" height="810" viewBox="0 0 1080 810" aria-hidden="true"></svg>
+  <div class="abs" style="left:44px;right:44px;top:42px;height:74px;display:flex;align-items:center"><h1 style="font-size:36px;flex:1">Settings</h1><button class="btn" data-go="clock">Back to clock</button></div>
+  <div class="col" style="left:44px">
+    <h2>Audio files</h2><div id="files"></div>
+    <div id="fmsg" style="font-size:16px;line-height:24px;height:28px;color:var(--brass);font-weight:600"></div>
+    <h2 style="margin-top:14px">Names</h2>
+    <div class="ln"><b>Prayers</b><div class="seg" id="pseg"></div></div>
+    <div class="ln"><b>Surahs</b><div class="seg" id="sseg"></div></div>
+  </div>
+  <div class="col" style="left:558px">
+    <h2>Location</h2>
+    <div class="ln"><b id="place" style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></b><button class="lk" id="gps">Use iPad location</button></div>
+    <form id="cform" class="ln" style="height:60px;position:relative"><input id="city" placeholder="City, for example Vienna, Virginia" aria-label="Search for a city" autocomplete="off" enterkeyhint="search"><button class="btn" style="padding:0 18px;height:48px">Search</button></form>
+    <div style="position:relative"><div id="hits" hidden></div></div>
+    <div id="lmsg" style="font-size:16px;line-height:24px;min-height:28px;color:var(--brass);font-weight:600"></div>
+    <h2 style="margin-bottom:0">Calculation</h2>
+    <div id="method" style="font-size:18px;line-height:1.4;margin-bottom:6px"></div>
+    <div id="calc"></div>
+  </div>
+  <input type="file" id="pick" accept="audio/*,.mp3,.m4a,.wav" hidden>
 </section>
 
 <section class="screen" id="hadith" hidden>
@@ -154,26 +185,25 @@ h1{margin:0;font-weight:600}
 
 <section class="screen" id="start">
   <svg class="art" data-art="arch" width="1080" height="810" viewBox="0 0 1080 810" aria-hidden="true"></svg>
-  <div class="arch" style="top:248px">
-    <div class="ar" style="font-size:52px;font-weight:700;line-height:1.3">الأذان</div>
-    <h1 style="font-size:46px;line-height:1.15">Athan Clock</h1>
-    <div style="font-size:19px;line-height:1.4;margin:4px auto 14px;width:400px">Tap start once so the iPad allows sound. Then leave this page open.</div>
-    <button class="solid" id="go" style="width:420px;height:58px">Start clock</button>
-    <div style="display:flex;gap:12px;justify-content:center;margin-top:12px"><button class="btn" id="t1" style="width:204px;height:46px;padding:0">Test athan</button><button class="btn" id="t2" style="width:204px;height:46px;padding:0">Test Fajr athan</button></div>
-    <div id="files"></div>
-    <div id="fmsg" style="font-size:16px;line-height:1.3;margin-top:8px"></div>
+  <div class="arch" style="top:256px">
+    <div class="ar" style="font-size:84px;font-weight:700;line-height:1.35">الأذان</div>
+    <h1 style="font-size:56px;line-height:1.15">Athan Clock</h1>
+    <div style="font-size:21px;line-height:1.5;margin:10px auto 22px;width:400px">Tap start once so the iPad allows sound. Then leave this page open.</div>
+    <button class="solid" id="go" style="width:360px">Start clock</button>
+    <div><button class="btn" id="tofiles" style="width:360px;margin-top:14px">Settings</button></div>
+    <div id="need" style="font-size:18px;line-height:1.4;margin-top:14px;color:#8A3324;font-weight:600"></div>
   </div>
-  <input type="file" id="pick" accept="audio/*,.mp3,.m4a,.wav" hidden>
 </section>
 </div>
 
 <script>
 'use strict';
 /* ---------- Settings you can change ---------- */
-const PLACE = 'Vienna', LAT = 38.9012, LNG = -77.2653;
+// Location, names and minute adjustments are changed on the clock's Settings screen.
+const HOME = { name: 'Vienna', area: 'Virginia', lat: 38.9012, lng: -77.2653 };
 const FAJR_ANGLE = 15, ISHA_ANGLE = 15;       // ISNA
 const ASR_SHADOW = 1;                         // 1 = Standard, 2 = Hanafi
-const TUNE = [0, 0, 0, 0, 0, 0];              // minutes to add: Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha
+
 const HADITH_MINUTES = 10;                    // how long the hadith stays after each athan
 // Audio is normally added on the iPad: start screen, Choose file. It stays on that iPad.
 // Or upload these beside this file on GitHub. Names must match exactly, in lower case.
@@ -188,17 +218,22 @@ const store = { get(k, d) { try { const v = localStorage.getItem('athan.' + k); 
 const q = new URLSearchParams(location.search).get('now');
 const SHIFT = q && !isNaN(new Date(q)) ? new Date(q) - Date.now() : 0;
 const now = () => new Date(Date.now() + SHIFT);
+let loc = store.get('loc', HOME), TUNE = store.get('tune', [0, 0, 0, 0, 0, 0]), show4 = { p: store.get('names.p', 'ar'), s: store.get('names.s', 'ar') };
 const DAY = 864e5, R = Math.PI / 180;
+const nm = (en, ar, mode) => mode === 'en' ? en : ar;
 const NAMES = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'], NAR = ['الفجر', 'الشروق', 'الظهر', 'العصر', 'المغرب', 'العشاء'];
 
 /* Prayer times */
 function times(date) {
+  const LAT = loc.lat, LNG = loc.lng;
   const y = date.getFullYear(), m = date.getMonth(), d = date.getDate(), base = Date.UTC(y, m, d), jd = base / DAY + 2440587.5 - LNG / 360;
   const sun = t => { const D = jd + t / 24 - 2451545, g = (357.529 + .98560028 * D) * R, qq = 280.459 + .98564736 * D, L = (qq + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * R, e = (23.439 - 3.6e-7 * D) * R; let eq = qq / 15 - Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L)) / R / 15; eq -= 24 * Math.round(eq / 24); return { dec: Math.asin(Math.sin(e) * Math.sin(L)), eq }; };
   const at = (a, t, s) => { const k = sun(t); return 12 - k.eq + s * Math.acos((-Math.sin(a * R) - Math.sin(k.dec) * Math.sin(LAT * R)) / (Math.cos(k.dec) * Math.cos(LAT * R))) / R / 15; };
   const asrA = -Math.atan(1 / (ASR_SHADOW + Math.tan(Math.abs(LAT * R - sun(15).dec)))) / R;
-  return [at(FAJR_ANGLE, 5, -1), at(.833, 6, -1), 12 - sun(12).eq, at(asrA, 15, 1), at(.833, 18, 1), at(ISHA_ANGLE, 19, 1)]
-    .map((h, i) => new Date(Math.round((base + (h - LNG / 15) * 36e5) / 6e4) * 6e4 + TUNE[i] * 6e4));
+  const T = [at(FAJR_ANGLE, 5, -1), at(.833, 6, -1), 12 - sun(12).eq, at(asrA, 15, 1), at(.833, 18, 1), at(ISHA_ANGLE, 19, 1)];
+  const night = 24 - (T[4] - T[1]), fa = night * FAJR_ANGLE / 60, ia = night * ISHA_ANGLE / 60;   // far north in summer: angle-based rule
+  if (!(T[1] - T[0] <= fa)) T[0] = T[1] - fa; if (!(T[5] - T[4] <= ia)) T[5] = T[4] + ia;
+  return T.map((h, i) => new Date(Math.round((base + (h - LNG / 15) * 36e5) / 6e4) * 6e4 + TUNE[i] * 6e4));
 }
 const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12);
 const hm = d => [(d.getHours() + 11) % 12 + 1 + ':' + String(d.getMinutes()).padStart(2, '0'), d.getHours() < 12 ? 'AM' : 'PM'];
@@ -236,12 +271,13 @@ function state() {
   let cur = -1; t.forEach((x, i) => { if (T >= x) cur = i; });
   const nxt = cur === 5 ? 0 : cur + 1, nt = cur === 5 ? times(addDays(n, 1))[0] : t[nxt];
   const h = hij(n), ram = h.m === 9;
-  let label = NAMES[nxt] + ' in', target = nt;
-  if (ram && cur >= 0 && cur < 4) { label = 'Iftar in'; target = t[4]; } else if (ram && nxt === 0) label = 'Suhoor ends in';
+  const A4 = show4.p !== 'en'; let label = A4 ? 'متبقي على ' + NAR[nxt] : NAMES[nxt] + ' in', target = nt;
+  if (ram && cur >= 0 && cur < 4) { label = A4 ? 'متبقي على الإفطار' : 'Iftar in'; target = t[4]; } else if (ram && nxt === 0) label = A4 ? 'متبقي على نهاية السحور' : 'Suhoor ends in';
   return { n, t, cur: cur < 0 ? 5 : cur, early: cur < 0, nxt, h, ram, label, left: span(target - T) };
 }
+const pname = i => show4.p === 'ar' ? `<div class="ar only" lang="ar">${NAR[i]}</div>` : show4.p === 'en' ? `<b class="big">${NAMES[i]}</b>` : `<div><b>${NAMES[i]}</b><div class="ar" lang="ar">${NAR[i]}</div></div>`;
 function drawClock() {
-  const s = state(), { n, t, h } = s; let b = '';
+  const s = state(), { n, t, h } = s, A4 = show4.p !== 'en'; let b = '';
   b += `<circle r="326" fill="${C.PANEL}" stroke="${C.BRASS}" stroke-width="2"/><circle r="320" fill="none" stroke="${C.LINE}"/>`;
   if (s.ram) {
     let len = 29; if (hij(addDays(n, 30 - h.d)).m === 9) len = 30;
@@ -260,18 +296,18 @@ function drawClock() {
   if (a1 > a0) b += P(arc(237, a0, a1), 'none', '#AEBDB3', 22);
   let k = ''; for (let i = 0; i < 96; i++) { const a = i * 3.75 * R, r2 = i % 4 ? 228 : 234; k += `M${222 * Math.sin(a)} ${-222 * Math.cos(a)}L${r2 * Math.sin(a)} ${-r2 * Math.cos(a)}`; }
   b += P(k, 'none', '#6F7E76');
-  t.forEach((x, i) => { const a = ang(x), on = i === s.nxt; b += P(star(237 * Math.sin(a * R), -237 * Math.cos(a * R), 14, a), on ? C.GREEN : C.PANEL, on ? C.GREEN : C.BRASS, 2) + `<text transform="rotate(${a}) translate(0 -200)" text-anchor="middle" font-size="17" font-weight="600" fill="${C.INK}">${NAMES[i]}</text>`; });
+  t.forEach((x, i) => { const a = ang(x), on = i === s.nxt; b += P(star(237 * Math.sin(a * R), -237 * Math.cos(a * R), 14, a), on ? C.GREEN : C.PANEL, on ? C.GREEN : C.BRASS, 2) + `<text transform="rotate(${a}) translate(0 -${A4 ? 198 : 200})" text-anchor="middle" font-size="${A4 ? 23 : 17}" font-weight="${A4 ? 700 : 600}" ${A4 ? 'font-family="Amiri,serif" ' : ''}fill="${C.INK}">${A4 ? NAR[i] : NAMES[i]}</text>`; });
   const a = ang(n) * R; b += `<circle cx="${237 * Math.sin(a)}" cy="${-237 * Math.cos(a)}" r="13" fill="${C.BRASS}" stroke="${C.PANEL}" stroke-width="3"/>`;
   b += `<circle r="184" fill="none" stroke="${C.LINE}"/><circle r="179" fill="none" stroke="${C.BRASS}"/>`;
   b += s.ram ? `<path transform="translate(4 -122) rotate(-20) scale(1.5)" d="M6 -14A15 15 0 1 0 6 14A11.5 11.5 0 1 1 6 -14Z" fill="${C.BRASS}"/>` : P(star(0, -122, 24), 'none', C.BRASS, 1.5) + P(star(0, -122, 15, 22.5), 'none', C.GREEN, 1.2) + P(star(0, -122, 6), C.BRASS);
   $('dial').innerHTML = frame() + `<g transform="translate(372 405)">${b}</g><g transform="translate(728 214)"><path d="M0 9H128M176 9H304" stroke="${C.BRASS}"/>${P(star(152, 9, 8), C.BRASS) + P(star(134, 9, 4) + star(170, 9, 4), C.GREEN)}</g>`;
-  $('time').textContent = hm(n)[0]; $('lab').textContent = s.label; $('left').textContent = s.left;
+  $('time').textContent = hm(n)[0]; $('lab').textContent = s.label; $('lab').className = A4 ? 'ar' : ''; $('lab').style.fontSize = A4 ? '25px' : '21px'; $('left').textContent = s.left;
   const long = MAR[h.m - 1].length > 7, up = upcoming(), ev = up.find(e => e.n === (s.ram ? 'Eid al-Fitr' : 'Ramadan')), today = up.find(e => e.i === 0 && e.n !== 'Ramadan');
   const extra = today ? today.n : ev ? ev.n + (ev.i === 1 ? ' is tomorrow' : ev.i === 0 ? ' is today' : ' in ' + ev.i + ' days') : '';
-  $('dates').innerHTML = `<div class="ar" style="font-size:${long ? 35 : 44}px;font-weight:700;line-height:57px">${h.d} ${MAR[h.m - 1]} ${h.y}</div><div style="font-size:${long ? 22 : 25}px;font-weight:600;line-height:34px">${h.d} ${MEN[h.m - 1]} ${h.y}</div><div style="font-size:18px;line-height:1.4">${G(n, { weekday: 'long', month: 'long', day: 'numeric' })} · ${PLACE}</div><div style="font-size:18px;line-height:1.4;font-weight:600;color:var(--brass)">${extra}</div>`;
-  $('rows').innerHTML = t.map((x, i) => `<div class="row${i === s.nxt ? ' next' : i === s.cur ? ' cur' : ''}"><div><b>${NAMES[i]}</b><div class="ar" lang="ar">${NAR[i]}</div></div><div class="t">${hm(x)[0]} <span>${hm(x)[1]}</span></div></div>`).join('');
+  $('dates').innerHTML = `<div class="ar" style="font-size:${long ? 35 : 44}px;font-weight:700;line-height:56px">${h.d} ${MAR[h.m - 1]} ${h.y}</div><div style="font-size:${long ? 21 : 23}px;line-height:31px">${h.d} ${MEN[h.m - 1]} ${h.y}</div><div style="font-size:26px;font-weight:600;line-height:34px">${G(n, { weekday: 'long', month: 'long', day: 'numeric' })}</div><div style="font-size:18px;line-height:27px;font-weight:600;color:var(--brass)">${extra}</div>`;
+  $('rows').innerHTML = t.map((x, i) => `<div class="row${i === s.nxt ? ' next' : i === s.cur ? ' cur' : ''}">${pname(i)}<div class="t">${hm(x)[0]} <span>${hm(x)[1]}</span></div></div>`).join('');
   drawKahf();
-  $('hnow').textContent = hm(n).join(' ') + ' · ' + s.label + ' ' + s.left;
+  $('hnow').innerHTML = `${hm(n).join(' ')} · ${s.left} <bdi${A4 ? ' class="ar" style="font-size:26px"' : ''}>${A4 ? (s.label.replace('متبقي ', '')) : s.label.replace(/ in$/, '').replace(/^/, 'to ')}</bdi>`;
 
 }
 
@@ -315,7 +351,7 @@ const local = {}; let readLocal = false;
 const db = (how, fn) => new Promise((ok, no) => { const q = indexedDB.open('athan-clock', 1); q.onupgradeneeded = () => q.result.createObjectStore('audio'); q.onerror = () => no(q.error); q.onsuccess = () => { const t = q.result.transaction('audio', how), x = fn(t.objectStore('audio')); t.oncomplete = () => { q.result.close(); ok(x.result); }; t.onerror = t.onabort = () => { q.result.close(); no(t.error); }; }; });
 const useLocal = (k, f) => { local[k] = [{ u: URL.createObjectURL(new Blob([f], { type: f.type || 'audio/mpeg' })), size: f.size }]; };
 let picking = '';
-$('files').onclick = e => { const b = e.target.closest('button'); if (b) { picking = b.dataset.k; $('pick').value = ''; $('pick').click(); } };
+$('files').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.test) { if (!started) begin(); return athan(b.dataset.test === 'fajr' ? 0 : 2, true); } if (b) { picking = b.dataset.k; $('pick').value = ''; $('pick').click(); } };
 $('pick').onchange = async () => {
   const f = $('pick').files[0], k = picking; if (!f) return; $('fmsg').textContent = 'Saving ' + LABEL[k];
   const t = document.createElement('audio'), u = URL.createObjectURL(f); t.preload = 'metadata';
@@ -327,7 +363,11 @@ $('pick').onchange = async () => {
   catch (e) { $('fmsg').textContent = LABEL[k] + ' works now but could not be saved. Free up space and choose it again.'; }
   drawFiles(); drawQ(); drawKahf();
 };
-function drawFiles() { $('files').innerHTML = Object.keys(FILES).map(k => { const v = have[k], l = local[k]; return `<div><b>${LABEL[k]}</b><span class="${v && v.length ? '' : 'no'}">${l ? 'Ready, ' + Math.max(1, Math.round(l[0].size / 1e6)) + ' MB' : v && v.length ? 'Ready, from GitHub' : 'Not added'}</span><button data-k="${k}">${v && v.length ? 'Change file' : 'Choose file'}</button></div>`; }).join(''); }
+const snm = k => show4.s === 'en' ? SU[k][1] : SU[k][2];
+function drawFiles() {
+  $('files').innerHTML = Object.keys(FILES).map(k => { const v = have[k], ok = v && v.length, l = local[k], ar = SU[k] && show4.s !== 'en'; return `<div class="ln"><b style="width:112px"${ar ? ' class="ar" ' : ''}>${ar ? `<span style="font-size:25px;display:block;text-align:left">${SU[k][2]}</span>` : LABEL[k]}</b><span class="st${ok ? '' : ' no'}">${l ? 'Ready, ' + Math.max(1, Math.round(l[0].size / 1e6)) + ' MB' : ok ? 'Ready, from GitHub' : 'Not added'}</span>${SU[k] ? '' : `<button class="lk" data-test="${k}">Test</button>`}<button class="lk" data-k="${k}" style="width:108px;text-align:right">${ok ? 'Change file' : 'Choose file'}</button></div>`; }).join('');
+  const miss = ['athan', 'fajr'].filter(k => have[k] && !have[k].length); $('need').textContent = have.athan && miss.length ? (miss.length > 1 ? 'No athan files added yet. Open Settings.' : LABEL[miss[0]] + ' file not added yet. Open Settings.') : '';
+}
 async function checkFiles() {
   if (!readLocal) { try { for (const k in FILES) { const f = await db('readonly', o => o.get(k)); if (f && !local[k]) useLocal(k, f); } readLocal = true; } catch (e) {} }
   for (const k in FILES) { if (local[k]) { have[k] = local[k]; continue; } try { const one = await head(FILES[k] + '.mp3'), l = one ? [one] : []; if (!one && (k === 'kahf' || k === 'baqarah')) for (let i = 1; i < 40; i++) { const x = await head(FILES[k] + '-' + i + '.mp3'); if (!x) break; l.push(x); } if (!local[k]) have[k] = l; } catch (e) {} }
@@ -341,19 +381,19 @@ function playList(urls, my, ok, fail) {
     A.play().then(() => { clearTimeout(stall); if (my === token) ok(); }, e => { if (my !== token || mine !== i) return; if (e.name === 'NotAllowedError') { clearTimeout(stall); fail(e); } else if (e.name !== 'AbortError') next(); }); };
   next();
 }
-let calling = 0;
+let calling = 0, testing = false;
 function athan(i, test) {
   if (Q.playing) { mark(); Q.resume = true; }
   const my = ++token, n = now(); mode = 'athan'; calling = i; warn(false); A.pause(); $('hadith').hidden = true;
-  $('aar').textContent = test ? 'الأذان' : NAR[i]; $('aen').textContent = test ? (i === 0 ? 'Fajr test' : 'Athan test') : NAMES[i];
+  $('aar').textContent = test ? 'الأذان' : NAR[i]; $('aen').textContent = test ? (i === 0 ? 'Fajr test' : 'Athan test') : NAMES[i]; $('aar').hidden = !test && show4.p === 'en'; $('aen').hidden = !test && show4.p === 'ar'; $('aar').style.fontSize = $('aen').hidden ? '150px' : '104px'; testing = !!test;
   $('at').textContent = hm(n).join(' '); const h = hij(n); $('ad').textContent = `${h.d} ${MEN[h.m - 1]} ${h.y} · ${G(n, { weekday: 'long', month: 'long', day: 'numeric' })}`;
   $('as').textContent = 'Loading athan'; $('astop').textContent = 'Stop athan'; $('start').hidden = true; $('athan').hidden = false; fit();
   clearTimeout(timer); timer = setTimeout(endAthan, 8 * 6e4);
   const L = k => local[k] ? [local[k][0].u] : [FILES[k] + '.mp3'].concat(blobs[k] || []);
   playList(i === 0 && !(have.fajr && !have.fajr.length) ? L('fajr').concat(L('athan')) : L('athan'), my, () => { $('as').textContent = 'Athan is playing'; },
-    e => { $('as').textContent = e ? 'Sound is blocked. Tap close, then turn sound on' : 'Could not play the athan. Check it under Audio files'; $('astop').textContent = 'Close'; clearTimeout(timer); timer = setTimeout(endAthan, 3 * 6e4); });
+    e => { $('as').textContent = e ? 'Sound is blocked. Tap close, then turn sound on' : 'Could not play the athan. Check it in Settings'; $('astop').textContent = 'Close'; clearTimeout(timer); timer = setTimeout(endAthan, 3 * 6e4); });
 }
-function endAthan() { clearTimeout(timer); if (mode !== 'athan') return; mode = 'none'; $('athan').hidden = true; show('clock'); showHadith(calling); fit(); if (Q.resume) { Q.resume = false; playQ(); } else idle(); }
+function endAthan() { clearTimeout(timer); if (mode !== 'athan') return; mode = 'none'; $('athan').hidden = true; if (testing) show('set'); else { show('clock'); showHadith(calling); } fit(); if (Q.resume) { Q.resume = false; playQ(); } else idle(); }
 $('astop').onclick = endAthan;
 A.onended = () => { if (mode === 'athan') endAthan(); else if (mode === 'quran') { if (Q.part + 1 < parts().length) { Q.part++; Q.pos = 0; playQ(); } else { Q.part = 0; Q.pos = 0; keep(); Q.playing = false; msg = ''; idle(); drawQ(); drawKahf(); } } };
 
@@ -431,7 +471,7 @@ function hadithFor(i, n = now()) {
 }
 function showHadith(i) {
   const no = hadithFor(i), [who, ar, en] = H[no], a = $('har');
-  $('htop').textContent = 'Hadith after ' + NAMES[i]; a.textContent = ar; a.hidden = !ar; a.style.fontSize = (ar.length > 105 ? 46 : ar.length > 60 ? 54 : 66) + 'px';
+  const A4 = show4.p !== 'en'; $('htop').textContent = A4 ? 'حديث بعد أذان ' + NAR[i] : 'Hadith after ' + NAMES[i]; $('htop').className = 'abs' + (A4 ? ' ar' : ''); $('htop').style.fontSize = A4 ? '32px' : '25px'; a.textContent = ar; a.hidden = !ar; a.style.fontSize = (ar.length > 105 ? 46 : ar.length > 60 ? 54 : 66) + 'px';
   $('hen').textContent = en; $('hen').style.fontSize = (en.length > 130 ? 36 : ar ? 42 : 46) + 'px'; $('hsrc').textContent = 'Sahih al-Bukhari ' + no + ' · Narrated by ' + who;
   $('hadith').hidden = false; clearTimeout(timer); timer = setTimeout(closeHadith, HADITH_MINUTES * 6e4);
 }
@@ -450,15 +490,16 @@ function choose(k) { if (Q.playing) mark(); Q.k = k; const s = store.get('at.' +
 const whole = f => { const p = parts(), t = p.reduce((a, x) => a + x.size, 0) || 1; return (p.slice(0, Q.part).reduce((a, x) => a + x.size, 0) + f * (p[Q.part] || { size: 0 }).size) / t; };
 /* The surah button on the clock: play, pause or continue without leaving the clock. */
 const slot = () => Q.playing || (held && !(now().getDay() === 5 && Q.k !== 'kahf')) ? Q.k : now().getDay() === 5 ? 'kahf' : '';
-function drawKahf() { const k = slot(), b = $('kahf'); b.hidden = !k; $('clock').classList.toggle('fri', !!k); if (!k) return; const n = 'Surah ' + SU[k][1], same = Q.k === k; b.textContent = Q.playing ? 'Pause ' + n : have[k] && !have[k].length ? 'Add the ' + SU[k][1] + ' file first' : same && msg ? 'Could not play. Tap to retry' : same && held ? 'Continue ' + n : 'Play ' + n; }
+const icon = (on, z) => `<svg width="${z}" height="${z}" viewBox="0 0 34 34" fill="currentColor" aria-hidden="true">${on ? IC.pause : IC.play}</svg>`;
+function drawKahf() { const k = slot(), b = $('kahf'); b.hidden = !k; $('clock').classList.toggle('fri', !!k); if (!k) return; const n = show4.s === 'en' ? `<span>Surah ${SU[k][1]}</span>` : `<span class="ar" lang="ar">سورة ${SU[k][2]}</span>`; b.setAttribute('aria-label', (Q.playing ? 'Pause' : 'Play') + ' Surah ' + SU[k][1]); b.innerHTML = Q.playing ? icon(1, 26) + n : have[k] && !have[k].length ? 'Add audio ' + n : Q.k === k && msg ? 'Could not play. Tap to retry' : icon(0, 26) + n; }
 function drawQ() {
-  $('play').innerHTML = `<svg width="84" height="84" viewBox="0 0 84 84">${P(star(42, 42, 41), C.PANEL, C.GOLD, 2)}<g transform="translate(26 26) scale(.95)" fill="${C.GREEN}">${Q.playing ? IC.pause : IC.play}</g></svg>`; $('play').setAttribute('aria-label', Q.playing ? 'Pause' : 'Play');
+
   $('qmsg').textContent = msg || 'The clock stays on while it plays. It stops for the athan, then continues'; $('navq').textContent = Q.playing ? 'Qur’an ▸' : 'Qur’an';
-  $('list').innerHTML = Object.keys(SU).map(k => `<button data-k="${k}" class="${k === Q.k ? 'on' : ''}"><span class="ar" lang="ar">${SU[k][2]}</span><b>${SU[k][1]}</b><small>${SU[k][3]}</small>${have[k] && !have[k].length ? '<small>Not added yet</small>' : ''}</button>`).join('');
+  $('list').innerHTML = Object.keys(SU).map(k => { const on = Q.playing && Q.k === k, m = show4.s; return `<div class="card${k === Q.k ? ' on' : ''}">${m !== 'en' ? `<span class="ar" lang="ar" style="font-size:${m === 'ar' ? 82 : 66}px;font-weight:700;line-height:1.3">${SU[k][2]}</span>` : ''}${m !== 'ar' ? `<b style="font-size:${m === 'en' ? 50 : 30}px;font-weight:600;line-height:1.25">${SU[k][1]}</b>` : ''}<span style="font-size:18px;line-height:1.4">${have[k] && !have[k].length ? 'Not added yet. Choose the file in Settings' : SU[k][3]}</span><button class="pp" data-k="${k}" aria-label="${on ? 'Pause' : 'Play'} ${SU[k][1]}"><svg width="108" height="108" viewBox="0 0 84 84">${P(star(42, 42, 41), k === Q.k ? C.PANEL : C.GREEN, C.GOLD, 2)}<g transform="translate(26 26) scale(.95)" fill="${k === Q.k ? C.GREEN : '#fff'}">${on ? IC.pause : IC.play}</g></svg></button></div>`; }).join('');
 }
 function playQ(frac) {
   if (mode === 'athan') return; const p = parts();
-  if (!p.length) { Q.playing = false; msg = 'Add this surah under Audio files'; if (mode !== 'idle') idle(); drawQ(); drawKahf(); if (have[Q.k]) checkFiles(); return; }
+  if (!p.length) { Q.playing = false; msg = 'Choose this surah’s file in Settings first'; if (mode !== 'idle') idle(); drawQ(); drawKahf(); if (have[Q.k]) checkFiles(); return; }
   if (Q.part >= p.length) Q.part = Q.pos = 0;
   mode = 'quran'; Q.playing = true; held = false; msg = 'Loading'; const my = ++token, at = Q.pos; drawQ(); drawKahf(); warn(false);
   if (at || frac) A.addEventListener('loadedmetadata', () => { if (my === token) A.currentTime = frac ? frac * A.duration : at; }, { once: true });
@@ -466,9 +507,8 @@ function playQ(frac) {
 }
 function pauseQ() { mark(); Q.playing = false; held = true; msg = ''; idle(); drawQ(); drawKahf(); }
 const start = () => { playQ(); if (Q.playing) show('clock'); };   // the clock stays on while a surah plays
-$('play').onclick = () => Q.playing ? pauseQ() : start();
-$('kahf').onclick = () => { if (Q.playing) return pauseQ(); const k = slot(); if (have[k] && !have[k].length) return $('tofiles').click(); choose(k); playQ(); };
-$('list').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.k === Q.k && Q.playing) return show('clock'); choose(b.dataset.k); start(); };
+$('kahf').onclick = () => { if (Q.playing) return pauseQ(); const k = slot(); if (have[k] && !have[k].length) return show('set'); choose(k); playQ(); };
+$('list').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.k === Q.k && Q.playing) return pauseQ(); choose(b.dataset.k); start(); };
 $('over').onclick = () => { Q.part = Q.pos = 0; keep(); if (Q.playing) playQ(); else bar(0); };
 const jump = d => { if (mode !== 'quran' || !isFinite(A.duration)) return; const t = A.currentTime + d; if (t < 0 && Q.part) { Q.part--; playQ(.98); } else if (t > A.duration - 1) A.currentTime = A.duration - .5; else A.currentTime = Math.max(0, t); };
 $('back').onclick = () => jump(-30); $('fwd').onclick = () => jump(30);
@@ -482,15 +522,44 @@ let saved = 0;
 A.ontimeupdate = () => { if (mode !== 'quran' || !isFinite(A.duration) || !A.duration) return; if (Date.now() - saved > 5000) { saved = Date.now(); mark(); } if (seeking || $('quran').hidden) return; bar(whole(A.currentTime / A.duration)); };
 
 /* Screens, start, and the once-a-second check */
-function show(id) { for (const s of ['clock', 'cal', 'quran']) $(s).hidden = s !== id; if (id === 'cal') { anchor = null; drawCal(); } if (id === 'quran') drawQ(); }
+function show(id) { if (id === 'clock' && !started) { begin(); idle(); } for (const s of ['clock', 'cal', 'quran', 'set']) $(s).hidden = s !== id; if (id === 'cal') { anchor = null; drawCal(); } if (id === 'quran') drawQ(); if (id === 'set') { $('fmsg').textContent = $('lmsg').textContent = ''; $('hits').hidden = true; drawFiles(); drawSet(); } }
 document.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => show(b.dataset.go); });
 function fit() { const w = innerWidth, h = innerHeight, k = Math.min(w / 1080, h / 810); $('stage').style.transform = `scale(${k}) translate(-50%,-50%)`; document.body.className = !$('athan').hidden || !$('start').hidden ? 'green' : ''; }
 addEventListener('resize', fit); fit();
 let lock = null; async function wake() { try { if ('wakeLock' in navigator && document.visibilityState === 'visible' && (!lock || lock.released)) lock = await navigator.wakeLock.request('screen'); } catch (e) {} }
 function begin() { started = true; $('start').hidden = true; fit(); wake(); checkFiles(); }
-$('go').onclick = () => { const first = !started; begin(); if (first) idle(); };
-$('tofiles').onclick = () => { $('fmsg').textContent = ''; $('go').textContent = 'Back to clock'; show('clock'); $('start').hidden = false; fit(); };
-$('t1').onclick = () => { begin(); athan(2, true); }; $('t2').onclick = () => { begin(); athan(0, true); };
+$('go').onclick = () => { begin(); idle(); };
+$('tofiles').onclick = () => { show('set'); $('start').hidden = true; fit(); };
+
+/* Settings screen */
+function drawSet() {
+  $('place').textContent = [loc.name, loc.area].filter(Boolean).join(', ');
+  $('method').textContent = `ISNA method: Fajr ${FAJR_ANGLE}°, Isha ${ISHA_ANGLE}°. Asr: ${ASR_SHADOW === 1 ? 'Standard' : 'Hanafi'}`;
+  const t = times(now()), a = show4.p !== 'en';
+  $('calc').innerHTML = t.map((x, i) => `<div class="ln"><span class="nm${a ? ' ar' : ''}" style="font-size:${a ? 25 : 20}px;font-weight:${a ? 700 : 600};text-align:left">${a ? NAR[i] : NAMES[i]}</span><span class="tm">${hm(x)[0]} <small style="font-size:15px">${hm(x)[1]}</small></span><button class="sq" data-i="${i}" data-d="-1" aria-label="${NAMES[i]} one minute earlier">−</button><span class="ad">${TUNE[i] ? (TUNE[i] > 0 ? '+' : '−') + Math.abs(TUNE[i]) + ' min' : '0 min'}</span><button class="sq" data-i="${i}" data-d="1" aria-label="${NAMES[i]} one minute later">+</button></div>`).join('');
+  for (const [id, k] of [['pseg', 'p'], ['sseg', 's']]) $(id).innerHTML = [['ar', 'Arabic'], ['en', 'English'], ['both', 'Both']].map(o => `<button type="button" data-v="${o[0]}" aria-pressed="${show4[k] === o[0]}">${o[1]}</button>`).join('');
+}
+const redraw = () => { drawClock(); drawFiles(); drawQ(); drawSet(); };
+$('calc').onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; TUNE[i] = Math.max(-30, Math.min(30, TUNE[i] + +b.dataset.d)); store.set('tune', TUNE); redraw(); };
+for (const [id, k] of [['pseg', 'p'], ['sseg', 's']]) $(id).onclick = e => { const b = e.target.closest('button'); if (b) { show4[k] = b.dataset.v; store.set('names.' + k, show4[k]); redraw(); } };
+function setLoc(l) {
+  const old = loc; loc = l; if (times(now()).some(x => isNaN(x))) { loc = old; $('lmsg').textContent = 'The sun does not rise and set there today, so times cannot be worked out.'; return; }
+  store.set('loc', l); $('hits').hidden = true; $('city').value = ''; $('city').blur(); scrollTo(0, 0); let m = 'Saved. Prayer times updated.';
+  try { if (l.tz) { const f = z => new Intl.DateTimeFormat('en-US', { timeZone: z, dateStyle: 'short', timeStyle: 'short' }).format(now()); if (f(l.tz) !== f(undefined)) m = 'Saved. Times are shown in this iPad’s time zone.'; } } catch (e) {}
+  $('lmsg').textContent = m; redraw();
+}
+$('gps').onclick = () => { if (!navigator.geolocation) return void ($('lmsg').textContent = 'This iPad did not share its location. Search for a city.'); $('lmsg').textContent = 'Finding location'; navigator.geolocation.getCurrentPosition(p => setLoc({ name: 'iPad location', area: '', lat: p.coords.latitude, lng: p.coords.longitude }), () => { $('lmsg').textContent = 'Location is not allowed. Search for a city.'; }, { timeout: 15000, maximumAge: 6e5 }); };
+let hits = [];
+$('cform').onsubmit = async e => {
+  e.preventDefault(); const v = $('city').value.trim(); if (v.length < 2) return; $('lmsg').textContent = 'Searching'; $('hits').hidden = true;
+  const key = x => x.toLowerCase().replace(/[^a-z\u00c0-\uffff]/g, ''), [c, ...rest] = v.split(','), st = { va: 'virginia', md: 'maryland', dc: 'districtofcolumbia', pa: 'pennsylvania', ny: 'newyork', nj: 'newjersey', nc: 'northcarolina', fl: 'florida', tx: 'texas', ca: 'california', wv: 'westvirginia', usa: 'unitedstates', us: 'unitedstates', uk: 'unitedkingdom' }, want = rest.map(key).filter(Boolean).map(x => st[x] || x);
+  try {
+    const j = await (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=50&language=en&name=' + encodeURIComponent(c.trim()))).json();
+    hits = (j.results || []).filter(x => want.every(w => key((x.admin1 || '') + (x.country || '')).includes(w))).slice(0, 5).map(x => ({ name: x.name, area: [x.admin1, x.country_code === 'US' ? '' : x.country].filter(Boolean).join(', '), lat: x.latitude, lng: x.longitude, tz: x.timezone }));
+    $('lmsg').textContent = hits.length ? '' : 'No city found. Check the spelling.'; $('hits').innerHTML = ''; hits.forEach((x, i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.i = i; b.textContent = x.name + (x.area ? ', ' + x.area : ''); $('hits').append(b); }); $('hits').hidden = !hits.length;
+  } catch (x) { $('lmsg').textContent = 'Search needs internet. Try again.'; }
+};
+$('hits').onclick = e => { const b = e.target.closest('button'); if (b) setLoc(hits[+b.dataset.i]); };
 $('warn').onclick = () => idle();
 let lastMin = '', fired = '', lastTry = 0;
 function tick() {
