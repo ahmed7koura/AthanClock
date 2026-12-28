@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Athan Clock</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Athan Clock">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ECEFEB">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=El+Messiri:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#ECEFEB;--panel:#F8F9F7;--ink:#1E2B28;--line:#9AA79F;--hair:#C3CCC4;--brass:#765A28;--gold:#C8B27C;--green:#2F4A43;--soft:#DDE3DD}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);overscroll-behavior:none}
+body.green{background:var(--green)}
+#stage{position:fixed;left:50%;top:50%;width:1080px;height:810px;transform-origin:0 0;color:var(--ink);font-family:'El Messiri',Georgia,serif;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:none}
+.screen{position:absolute;inset:0;overflow:hidden;background:var(--bg)}
+[hidden]{display:none!important}
+.art{position:absolute;left:0;top:0;pointer-events:none}
+.ar{font-family:Amiri,serif;direction:rtl}
+.abs{position:absolute}
+button{font-family:inherit;color:inherit;margin:0;border-radius:0;-webkit-appearance:none;appearance:none;touch-action:manipulation;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{height:50px;padding:0 22px;border:1px solid var(--brass);background:var(--panel);font-size:19px;font-weight:600;white-space:nowrap}
+.btn:active,.sq:active{background:var(--soft)}
+.sq{width:50px;height:50px;border:1px solid var(--brass);background:var(--panel);display:flex;align-items:center;justify-content:center;padding:0;font-size:24px;font-weight:600}
+.solid{border:0;background:var(--green);color:#fff;height:64px;padding:0 44px;font-size:23px;font-weight:600}
+h1{margin:0;font-weight:600}
+/* clock */
+#mid{left:202px;top:318px;width:340px;text-align:center}
+#time{font-size:142px;line-height:1;letter-spacing:-3px;white-space:nowrap}
+#lab{font-size:21px;line-height:1.3;margin-top:2px}
+#left{font-size:36px;line-height:1.2;font-weight:600;color:var(--brass)}
+#dates{left:718px;top:50px;width:324px;text-align:center;white-space:nowrap}
+#rows{left:728px;top:242px;width:304px}
+.row{display:flex;align-items:center;height:70px;padding:0 12px;border-bottom:1px solid var(--line)}
+.row.cur{background:var(--soft)}.row.next{background:var(--green);color:#fff}
+.row b{display:block;font-size:22px;font-weight:600;line-height:1.15}
+.row .ar{font-size:20px;line-height:1.3;text-align:left}
+.row .t{margin-left:auto;font-size:38px;font-weight:600;white-space:nowrap}.row .t span{font-size:17px}
+#nav{left:728px;top:694px;width:304px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}#nav .btn{padding:0;font-size:18px}
+#warn{left:172px;top:736px;width:400px;height:48px;border:0;background:var(--brass);color:#fff;font-size:18px;font-weight:600;z-index:2}
+/* calendar */
+#grid{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:6px}
+.day{position:relative;border:1px solid var(--hair);background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
+.day svg{position:absolute;left:50%;top:50%;height:96%;aspect-ratio:1;transform:translate(-50%,-50%)}
+.day b{position:relative;font-size:33px;font-weight:600;line-height:1.1}.day span{position:relative;font-size:15px;line-height:1.3;white-space:nowrap}
+.day.white{background:var(--soft)}.day.today{background:var(--green);color:#fff;border-color:var(--brass)}.day.sp{border-color:var(--brass)}
+.ev{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--hair)}.ev:last-child{border:0}
+.ev b{display:block;font-size:20px;font-weight:600;line-height:1.2}.ev small{font-size:16px;line-height:1.4}.ev i{font-style:normal;font-size:20px;font-weight:600;color:var(--brass);white-space:nowrap}
+/* quran */
+#list{left:44px;top:184px;width:992px;height:340px;display:flex;gap:24px}
+#list button{flex:1;position:relative;border:1px solid var(--brass);background:var(--panel);outline:1px solid var(--line);outline-offset:-7px;padding:12px;text-align:center}
+#list button.on{background:var(--green);color:#fff;outline-color:var(--gold)}
+#list .ar{display:block;font-size:76px;font-weight:700;line-height:1.35}#list b{display:block;font-size:34px;font-weight:600;line-height:1.2}#list small{display:block;font-size:19px;line-height:1.4;margin-top:4px}
+#kahf{left:728px;top:626px;width:304px;height:56px;border:1px solid var(--gold);outline:1px solid var(--green);background:var(--green);color:#fff;font-size:21px;font-weight:600;padding:0}
+#kahf:active{background:#3c5b53}.fri .row{height:63px}.fri .row .t{font-size:35px}
+#files{width:420px;margin:12px auto 0;border-top:1px solid var(--line);text-align:left}
+#files div{display:flex;align-items:center;height:46px;border-bottom:1px solid var(--line);font-size:19px}#files b{font-weight:600;width:124px}#files span{flex:1;font-size:17px;white-space:nowrap}#files .no{color:#8A3324}
+#files button{height:44px;width:124px;border:0;background:transparent;color:var(--brass);font-size:18px;font-weight:600;text-align:right;padding:0;text-decoration:underline;text-underline-offset:4px}
+#hadith{z-index:4}
+#player{left:44px;top:548px;width:992px;height:210px;background:var(--green);color:#fff;padding:22px 30px 14px;display:flex;flex-direction:column;justify-content:space-between;outline:1px solid var(--gold);outline-offset:-7px}
+#player .o{width:132px;height:50px;border:1px solid var(--gold);background:transparent;font-size:18px;font-weight:600}#player .o.on{background:var(--panel);color:var(--green)}
+#player .i{width:52px;height:52px;border:0;background:transparent;padding:0}
+#seek{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:0;background:transparent}
+#seek::-webkit-slider-runnable-track{height:6px;background:linear-gradient(#E0CD9C,#E0CD9C) 0/var(--p,0%) 100% no-repeat #6F877F}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#F8F9F7;border:2px solid var(--gold)}
+#athan,#start{background:var(--green);z-index:5}
+.arch{position:absolute;left:270px;top:244px;width:540px;text-align:center}
+</style>
+</head>
+<body class="green">
+<div id="stage">
+
+<section class="screen" id="clock">
+  <svg class="art" id="dial" width="1080" height="810" viewBox="0 0 1080 810" aria-hidden="true"></svg>
+  <div class="abs" id="mid"><h1 id="time"></h1><div id="lab"></div><div id="left"></div></div>
+  <div class="abs" id="dates"></div>
+  <div class="abs" id="rows"></div>
+  <div class="abs" id="nav"><button class="btn" data-go="cal">Calendar</button><button class="btn" data-go="quran" id="navq">Qur’an</button><button class="btn" id="nava">AirPlay</button></div>
+  <button class="abs" id="kahf" hidden></button>
+</section>
+
+<section class="screen" id="cal" hidden>
+  <svg class="art" data-art="cal" width="1080" height="810" viewBox="0 0 1080 810" aria-hidden="true"></svg>
+  <div class="abs" style="left:44px;right:44px;top:42px;height:74px;display:flex;align-items:center;gap:12px">
+    <button class="sq" id="mprev" aria-label="Previous month"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M13 3L6 10L13 17" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button>
+    <button class="sq" id="mnext" aria-label="Next month"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M7 3L14 10L7 17" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button>
+    <div style="margin-left:10px;white-space:nowrap"><h1 id="mname" style="font-size:34px;line-height:1.2"></h1><div id="mrange" style="font-size:17px;line-height:1.3"></div></div>
+    <div class="ar" id="mar" style="font-size:40px;font-weight:700;line-height:1.2;color:var(--brass);margin-left:14px;flex:1;text-align:right;white-space:nowrap"></div>
+    <button class="btn" data-go="clock">Back to clock</button>
+  </div>
+  <div class="abs" style="left:44px;top:176px;width:660px;height:582px;display:flex;flex-direction:column;gap:8px">
+    <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;font-size:17px;font-weight:600;text-align:center"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
+    <div id="grid"></div>
+    <div id="legend" style="font-size:16px;line-height:1.4;white-space:nowrap;overflow:hidden"></div>
+  </div>
+  <div class="abs" style="left:736px;top:180px;width:300px;height:578px;display:flex;flex-direction:column">
+    <div id="big" style="border:1px solid var(--brass);outline:1px solid var(--line);outline-offset:-7px;background:var(--panel);padding:20px;text-align:center"></div>
+    <div id="evs" style="flex:1;display:flex;flex-direction:column;justify-content:center"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;font-size:17px"><span>Moon sighting</span><div style="display:flex;align-items:center;gap:6px"><button class="sq" id="am" aria-label="Move Hijri date back one day">−</button><span id="adj" style="min-width:58px;text-align:center;font-weight:600"></span><button class="sq" id="ap" aria-label="Move Hijri date forward one day">+</button></div></div>
+  </div>
+</section>
+
+<section class="screen" id="quran" hidden>
+  <svg class="art" data-art="cal" width="1080" height="810" viewBox="0 0 1080 810" aria-hidden="true"></svg>
+  <div class="abs" style="left:44px;right:44px;top:42px;height:74px;display:flex;align-items:center;gap:12px">
+    <h1 style="font-size:36px">Qur’an</h1><div class="ar" style="font-size:36px;font-weight:700;color:var(--brass);margin-left:12px">القرآن الكريم</div>
+    <button class="btn" id="tofiles" style="margin-left:auto">Audio files</button><button class="btn" data-go="clock">Back to clock</button>
+  </div>
+  <div class="abs" id="list"></div>
+  <div class="abs" id="player">
+    <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position in recitation">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <button class="o" id="over">Start over</button>
+      <div style="display:flex;align-items:center;gap:10px">
+        <button class="i" id="back" style="width:66px;font-size:18px;font-weight:600" aria-label="Back 30 seconds">−30 s</button>
+        <button id="play" aria-label="Play" style="position:relative;width:84px;height:84px;border:0;background:transparent;color:var(--green);padding:0"></button>
+        <button class="i" id="fwd" style="width:66px;font-size:18px;font-weight:600" aria-label="Forward 30 seconds">+30 s</button>
+      </div>
+      <button class="o" id="air">AirPlay</button>
+    </div>
+    <div id="qmsg" style="font-size:16px;line-height:1.3;text-align:center"></div>
+  </div>
+</section>
+
+<section class="screen" id="hadith" hidden>
+  <svg class="art" data-art="hadith" width="1080" height="810" viewBox="0 0 1080 810" aria-hidden="true"></svg>
+  <div class="abs" style="left:250px;top:102px;width:580px;height:60px;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:600;white-space:nowrap" id="htop"></div>
+  <div class="abs" style="left:104px;top:172px;width:872px;height:484px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center">
+    <div class="ar" lang="ar" id="har" style="font-weight:700;line-height:1.75;text-wrap:balance"></div>
+    <div id="hen" style="line-height:1.35;text-wrap:balance"></div>
+    <div id="hsrc" style="font-size:21px;font-weight:600;color:var(--brass)"></div>
+  </div>
+  <div class="abs" style="left:104px;right:104px;top:656px;height:56px;display:flex;align-items:center;justify-content:space-between"><div id="hnow" style="font-size:22px;font-weight:600"></div><button class="btn" id="hclose">Back to clock</button></div>
+</section>
+
+<button class="abs" id="warn" hidden>Sound is off. Tap to turn it on</button>
+
+<section class="screen" id="athan" hidden>
+  <svg class="art" data-art="arch" width="1080" height="810" viewBox="0 0 1080 810" aria-hidden="true"></svg>
+  <div class="arch">
+    <div class="ar" id="aar" style="font-size:104px;font-weight:700;line-height:1.35"></div>
+    <h1 id="aen" style="font-size:76px;line-height:1.1"></h1>
+    <div id="at" style="font-size:54px;font-weight:600;line-height:1.35;color:var(--brass)"></div>
+    <div id="ad" style="font-size:21px;line-height:1.5;margin-top:8px"></div>
+    <div id="as" style="font-size:21px;line-height:1.5"></div>
+    <button class="solid" id="astop" style="margin-top:18px">Stop athan</button>
+  </div>
+</section>
+
+<section class="screen" id="start">
+  <svg class="art" data-art="arch" width="1080" height="810" viewBox="0 0 1080 810" aria-hidden="true"></svg>
+  <div class="arch" style="top:248px">
+    <div class="ar" style="font-size:52px;font-weight:700;line-height:1.3">الأذان</div>
+    <h1 style="font-size:46px;line-height:1.15">Athan Clock</h1>
+    <div style="font-size:19px;line-height:1.4;margin:4px auto 14px;width:400px">Tap start once so the iPad allows sound. Then leave this page open.</div>
+    <button class="solid" id="go" style="width:420px;height:58px">Start clock</button>
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:12px"><button class="btn" id="t1" style="width:204px;height:46px;padding:0">Test athan</button><button class="btn" id="t2" style="width:204px;height:46px;padding:0">Test Fajr athan</button></div>
+    <div id="files"></div>
+    <div id="fmsg" style="font-size:16px;line-height:1.3;margin-top:8px"></div>
+  </div>
+  <input type="file" id="pick" accept="audio/*,.mp3,.m4a,.wav" hidden>
+</section>
+</div>
+
+<script>
+'use strict';
+/* ---------- Settings you can change ---------- */
+const PLACE = 'Vienna', LAT = 38.9012, LNG = -77.2653;
+const FAJR_ANGLE = 15, ISHA_ANGLE = 15;       // ISNA
+const ASR_SHADOW = 1;                         // 1 = Standard, 2 = Hanafi
+const TUNE = [0, 0, 0, 0, 0, 0];              // minutes to add: Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha
+const HADITH_MINUTES = 10;                    // how long the hadith stays after each athan
+// Audio is normally added on the iPad: start screen, Choose file. It stays on that iPad.
+// Or upload these beside this file on GitHub. Names must match exactly, in lower case.
+// A long file can be split: al-baqarah-1.mp3, al-baqarah-2.mp3 and so on.
+const FILES = { athan: 'athan', fajr: 'athan-fajr', kahf: 'al-kahf', baqarah: 'al-baqarah' };
+/* --------------------------------------------- */
+
+const $ = id => document.getElementById(id);
+const C = { BG: '#ECEFEB', PANEL: '#F8F9F7', INK: '#1E2B28', LINE: '#9AA79F', BRASS: '#765A28', GOLD: '#C8B27C', GREEN: '#2F4A43', SOFT: '#DDE3DD' };
+const store = { get(k, d) { try { const v = localStorage.getItem('athan.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('athan.' + k, JSON.stringify(v)); } catch (e) {} } };
+// Add ?now=2027-02-17T16:19 to the address to preview another date and time.
+const q = new URLSearchParams(location.search).get('now');
+const SHIFT = q && !isNaN(new Date(q)) ? new Date(q) - Date.now() : 0;
+const now = () => new Date(Date.now() + SHIFT);
+const DAY = 864e5, R = Math.PI / 180;
+const NAMES = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'], NAR = ['الفجر', 'الشروق', 'الظهر', 'العصر', 'المغرب', 'العشاء'];
+
+/* Prayer times */
+function times(date) {
+  const y = date.getFullYear(), m = date.getMonth(), d = date.getDate(), base = Date.UTC(y, m, d), jd = base / DAY + 2440587.5 - LNG / 360;
+  const sun = t => { const D = jd + t / 24 - 2451545, g = (357.529 + .98560028 * D) * R, qq = 280.459 + .98564736 * D, L = (qq + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * R, e = (23.439 - 3.6e-7 * D) * R; let eq = qq / 15 - Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L)) / R / 15; eq -= 24 * Math.round(eq / 24); return { dec: Math.asin(Math.sin(e) * Math.sin(L)), eq }; };
+  const at = (a, t, s) => { const k = sun(t); return 12 - k.eq + s * Math.acos((-Math.sin(a * R) - Math.sin(k.dec) * Math.sin(LAT * R)) / (Math.cos(k.dec) * Math.cos(LAT * R))) / R / 15; };
+  const asrA = -Math.atan(1 / (ASR_SHADOW + Math.tan(Math.abs(LAT * R - sun(15).dec)))) / R;
+  return [at(FAJR_ANGLE, 5, -1), at(.833, 6, -1), 12 - sun(12).eq, at(asrA, 15, 1), at(.833, 18, 1), at(ISHA_ANGLE, 19, 1)]
+    .map((h, i) => new Date(Math.round((base + (h - LNG / 15) * 36e5) / 6e4) * 6e4 + TUNE[i] * 6e4));
+}
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12);
+const hm = d => [(d.getHours() + 11) % 12 + 1 + ':' + String(d.getMinutes()).padStart(2, '0'), d.getHours() < 12 ? 'AM' : 'PM'];
+const span = ms => { const m = Math.max(1, Math.ceil(ms / 6e4)), h = Math.floor(m / 60); return h ? h + ' h ' + (m % 60) + ' min' : m + ' min'; };
+
+/* Hijri dates */
+const MEN = ['Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani', 'Jumada al-Ula', 'Jumada al-Akhirah', 'Rajab', 'Sha’ban', 'Ramadan', 'Shawwal', 'Dhul Qa’dah', 'Dhul Hijjah'];
+const MAR = ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'];
+const hf = new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' });
+let adj = store.get('adj', 0);
+function hij(date) { const o = {}; hf.formatToParts(new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate() + adj, 12))).forEach(p => { if (/day|month|year/.test(p.type)) o[p.type[0]] = parseInt(p.value, 10); }); return o; }
+const SPECIAL = { '1-1': 'Islamic New Year', '1-10': 'Ashura', '3-12': 'Mawlid', '7-27': 'Isra and Mi’raj', '8-15': 'Mid-Sha’ban', '9-1': 'Ramadan', '9-27': 'Laylat al-Qadr (night before)', '10-1': 'Eid al-Fitr', '12-9': 'Day of Arafah', '12-10': 'Eid al-Adha' };
+function upcoming() { const t = now(), out = []; for (let i = 0; i < 385; i++) { const d = addDays(t, i), h = hij(d), n = SPECIAL[h.m + '-' + h.d]; if (n) out.push({ n, d, i }); } return out; }
+const G = (d, o) => new Intl.DateTimeFormat('en-US', o).format(d);
+const inDays = i => i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : i + ' days';
+
+/* Ornament */
+const star = (cx, cy, r, rot = 0, n = 8, k = .7654) => { let s = 'M'; for (let i = 0; i < 2 * n; i++) { const a = rot * R + i * Math.PI / n, q = i % 2 ? r * k : r; s += (i ? 'L' : '') + (cx + q * Math.sin(a)).toFixed(1) + ' ' + (cy - q * Math.cos(a)).toFixed(1); } return s + 'Z'; };
+const tiles = (x, y, c, r, p) => { let s = ''; for (let j = 0; j < r; j++) for (let i = 0; i < c; i++) { const a = x + p * (i + .5), b = y + p * (j + .5); s += star(a, b, p / 2) + star(a, b, p * .2); } return s; };
+const chords = (r, n, k) => { let s = ''; for (let i = 0; i < n; i++) { const a = 2 * Math.PI * i / n, b = 2 * Math.PI * (i + k) / n; s += `M${(r * Math.sin(a)).toFixed(1)} ${(-r * Math.cos(a)).toFixed(1)}L${(r * Math.sin(b)).toFixed(1)} ${(-r * Math.cos(b)).toFixed(1)}`; } return s; };
+const P = (d, f = 'none', s = 'none', w = 1) => `<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`;
+const arc = (r, a, b) => { if (b - a > 359) b = a + 359; a *= R; b *= R; return `M${r * Math.sin(a)} ${-r * Math.cos(a)}A${r} ${r} 0 ${b - a > Math.PI ? 1 : 0} 1 ${r * Math.sin(b)} ${-r * Math.cos(b)}`; };
+const frame = () => { let b = `<rect x="16" y="16" width="1048" height="778" fill="none" stroke="${C.BRASS}" stroke-width="2"/><rect x="23" y="23" width="1034" height="764" fill="none" stroke="${C.LINE}"/>`; for (const x of [20, 1060]) for (const y of [20, 790]) b += P(star(x, y, 17), C.BG, C.BRASS, 2) + P(star(x, y, 8), C.BRASS); return b; };
+const ART = {
+  cal: () => frame() + `<g transform="translate(44 128)">${P(tiles(0, 0, 31, 1, 32), 'none', C.GREEN, 1.1)}<path d="M0 .5H992M0 31.5H992" stroke="${C.BRASS}"/></g>`,
+  hadith: () => { const W = 1016, H = 738; let k = tiles(0, 0, 24, 1, 42.33) + tiles(0, H - 42.33, 24, 1, 42.33) + tiles(0, 42.33, 1, 15, 43.55) + tiles(W - 42.33, 42.33, 1, 15, 43.55); return `<rect width="1080" height="810" fill="${C.BG}"/><g transform="translate(32 36)"><rect width="${W}" height="${H}" fill="${C.PANEL}"/>${P(k, 'none', C.GREEN, 1.2)}<rect x="1" y="1" width="${W - 2}" height="${H - 2}" fill="none" stroke="${C.BRASS}" stroke-width="2"/><rect x="43" y="43" width="${W - 86}" height="${H - 86}" fill="${C.PANEL}" stroke="${C.BRASS}" stroke-width="2"/><rect x="50" y="50" width="${W - 100}" height="${H - 100}" fill="none" stroke="${C.LINE}"/><path d="M210 66H806L834 96L806 126H210L182 96Z" fill="${C.SOFT}" stroke="${C.BRASS}" stroke-width="1.5"/>${P(star(182, 96, 16) + star(834, 96, 16), C.PANEL, C.BRASS, 1.5) + P(star(182, 96, 6) + star(834, 96, 6), C.GREEN)}</g>`; },
+  arch: () => { const a = o => `M${230 + o} 830V440C${230 + o} ${270 + o * .6} 430 ${200 + o} 540 ${74 + o * 1.35}C650 ${200 + o} ${850 - o} ${270 + o * .6} ${850 - o} 440V830Z`; return P(tiles(0, 0, 12, 9, 90), 'none', '#7F968D', 1.3) + P(a(0), C.GREEN, C.GOLD, 3) + P(a(12), 'none', C.GOLD, 1) + P(a(24), C.PANEL, C.GOLD, 2) + P(star(540, 196, 34), 'none', C.BRASS, 2) + P(star(540, 196, 23, 22.5), 'none', C.GREEN, 1.5) + P(star(540, 196, 9), C.BRASS); }
+};
+document.querySelectorAll('[data-art]').forEach(s => { s.innerHTML = ART[s.dataset.art](); });
+
+/* Clock screen */
+const ang = d => (d.getHours() + d.getMinutes() / 60 - 12) * 15;
+function state() {
+  const n = now(), t = times(n), T = n.getTime();
+  let cur = -1; t.forEach((x, i) => { if (T >= x) cur = i; });
+  const nxt = cur === 5 ? 0 : cur + 1, nt = cur === 5 ? times(addDays(n, 1))[0] : t[nxt];
+  const h = hij(n), ram = h.m === 9;
+  let label = NAMES[nxt] + ' in', target = nt;
+  if (ram && cur >= 0 && cur < 4) { label = 'Iftar in'; target = t[4]; } else if (ram && nxt === 0) label = 'Suhoor ends in';
+  return { n, t, cur: cur < 0 ? 5 : cur, early: cur < 0, nxt, h, ram, label, left: span(target - T) };
+}
+function drawClock() {
+  const s = state(), { n, t, h } = s; let b = '';
+  b += `<circle r="326" fill="${C.PANEL}" stroke="${C.BRASS}" stroke-width="2"/><circle r="320" fill="none" stroke="${C.LINE}"/>`;
+  if (s.ram) {
+    let len = 29; if (hij(addDays(n, 30 - h.d)).m === 9) len = 30;
+    for (let i = 0; i < len; i++) {
+      const a = i * 360 / len, x = 287 * Math.sin(a * R), y = -287 * Math.cos(a * R), k = i + 1;
+      const [f, st, tx] = k === h.d ? [C.GREEN, C.GREEN, '#fff'] : k < h.d ? ['#CFC4AC', C.BRASS, C.INK] : k > 20 ? [C.SOFT, C.GREEN, C.INK] : [C.PANEL, C.LINE, C.INK];
+      b += P(star(x, y, 29, a), f, st, 1.5) + `<text x="${x}" y="${y + 6}" text-anchor="middle" font-size="17" font-weight="600" fill="${tx}">${k}</text>`;
+    }
+  } else {
+    b += P(chords(318, 24, 5), 'none', C.GREEN, 1.3) + P(chords(318, 24, 3), 'none', C.BRASS) + `<circle r="252" fill="${C.PANEL}"/>`;
+    for (let i = 0; i < 24; i++) b += P(star(305 * Math.sin(i * 15 * R), -305 * Math.cos(i * 15 * R), 6), C.BRASS);
+  }
+  b += `<circle r="252" fill="none" stroke="${C.BRASS}" stroke-width="2"/><circle r="222" fill="none" stroke="${C.LINE}"/>`;
+  b += P(arc(237, ang(t[0]), ang(t[4])), 'none', C.SOFT, 22);
+  const fasting = s.ram && !s.early && s.cur < 4; let a0 = ang(fasting ? t[0] : t[s.cur]), a1 = ang(n); if (a1 < a0) a1 += 360;
+  if (a1 > a0) b += P(arc(237, a0, a1), 'none', '#AEBDB3', 22);
+  let k = ''; for (let i = 0; i < 96; i++) { const a = i * 3.75 * R, r2 = i % 4 ? 228 : 234; k += `M${222 * Math.sin(a)} ${-222 * Math.cos(a)}L${r2 * Math.sin(a)} ${-r2 * Math.cos(a)}`; }
+  b += P(k, 'none', '#6F7E76');
+  t.forEach((x, i) => { const a = ang(x), on = i === s.nxt; b += P(star(237 * Math.sin(a * R), -237 * Math.cos(a * R), 14, a), on ? C.GREEN : C.PANEL, on ? C.GREEN : C.BRASS, 2) + `<text transform="rotate(${a}) translate(0 -200)" text-anchor="middle" font-size="17" font-weight="600" fill="${C.INK}">${NAMES[i]}</text>`; });
+  const a = ang(n) * R; b += `<circle cx="${237 * Math.sin(a)}" cy="${-237 * Math.cos(a)}" r="13" fill="${C.BRASS}" stroke="${C.PANEL}" stroke-width="3"/>`;
+  b += `<circle r="184" fill="none" stroke="${C.LINE}"/><circle r="179" fill="none" stroke="${C.BRASS}"/>`;
+  b += s.ram ? `<path transform="translate(4 -122) rotate(-20) scale(1.5)" d="M6 -14A15 15 0 1 0 6 14A11.5 11.5 0 1 1 6 -14Z" fill="${C.BRASS}"/>` : P(star(0, -122, 24), 'none', C.BRASS, 1.5) + P(star(0, -122, 15, 22.5), 'none', C.GREEN, 1.2) + P(star(0, -122, 6), C.BRASS);
+  $('dial').innerHTML = frame() + `<g transform="translate(372 405)">${b}</g><g transform="translate(728 214)"><path d="M0 9H128M176 9H304" stroke="${C.BRASS}"/>${P(star(152, 9, 8), C.BRASS) + P(star(134, 9, 4) + star(170, 9, 4), C.GREEN)}</g>`;
+  $('time').textContent = hm(n)[0]; $('lab').textContent = s.label; $('left').textContent = s.left;
+  const long = MAR[h.m - 1].length > 7, up = upcoming(), ev = up.find(e => e.n === (s.ram ? 'Eid al-Fitr' : 'Ramadan')), today = up.find(e => e.i === 0 && e.n !== 'Ramadan');
+  const extra = today ? today.n : ev ? ev.n + (ev.i === 1 ? ' is tomorrow' : ev.i === 0 ? ' is today' : ' in ' + ev.i + ' days') : '';
+  $('dates').innerHTML = `<div class="ar" style="font-size:${long ? 35 : 44}px;font-weight:700;line-height:57px">${h.d} ${MAR[h.m - 1]} ${h.y}</div><div style="font-size:${long ? 22 : 25}px;font-weight:600;line-height:34px">${h.d} ${MEN[h.m - 1]} ${h.y}</div><div style="font-size:18px;line-height:1.4">${G(n, { weekday: 'long', month: 'long', day: 'numeric' })} · ${PLACE}</div><div style="font-size:18px;line-height:1.4;font-weight:600;color:var(--brass)">${extra}</div>`;
+  $('rows').innerHTML = t.map((x, i) => `<div class="row${i === s.nxt ? ' next' : i === s.cur ? ' cur' : ''}"><div><b>${NAMES[i]}</b><div class="ar" lang="ar">${NAR[i]}</div></div><div class="t">${hm(x)[0]} <span>${hm(x)[1]}</span></div></div>`).join('');
+  drawKahf();
+  $('hnow').textContent = hm(n).join(' ') + ' · ' + s.label + ' ' + s.left;
+
+}
+
+/* Calendar screen */
+let anchor = null;
+const firstOf = d => addDays(d, 1 - hij(d).d);
+function drawCal() {
+  const t = now(); if (!anchor) anchor = firstOf(t); anchor = firstOf(anchor);
+  const h = hij(anchor), days = []; for (let i = 0; i < 31; i++) { const d = addDays(anchor, i); if (hij(d).m !== h.m) break; days.push(d); }
+  $('mname').textContent = MEN[h.m - 1] + ' ' + h.y; $('mar').textContent = MAR[h.m - 1];
+  $('mrange').textContent = G(days[0], { month: 'long', day: 'numeric' }) + ' to ' + G(days[days.length - 1], { month: 'long', day: 'numeric', year: 'numeric' });
+  const sp = []; let c = '<div></div>'.repeat(days[0].getDay());
+  days.forEach((d, i) => { const k = i + 1, nm = SPECIAL[h.m + '-' + k], td = d.toDateString() === t.toDateString(); if (nm) sp.push(k + ' ' + nm);
+    c += `<div class="day${td ? ' today' : k > 12 && k < 16 ? ' white' : ''}${nm ? ' sp' : ''}">${nm ? `<svg viewBox="0 0 84 84">${P(star(42, 42, 41), td ? '#486159' : '#E4DCC8', C.BRASS, 1.5)}</svg>` : ''}<b>${k}</b><span>${G(d, { month: 'short', day: 'numeric' })}</span></div>`; });
+  $('grid').innerHTML = c;
+  $('legend').textContent = 'Shaded: white days, 13 to 15' + (sp.length ? '   ·   Star: ' + sp.join(', ') : '');
+  const inR = hij(t).m === 9, up = upcoming(), bn = inR ? 'Eid al-Fitr' : 'Ramadan', big = up.find(e => e.n === bn && (e.i > 0 || !inR));
+  $('big').innerHTML = `<div class="ar" style="font-size:38px;font-weight:700;line-height:1.3">${inR ? 'عيد الفطر' : 'رمضان'}</div><div style="font-size:20px;font-weight:600">${bn}${big.i > 1 ? ' in' : ''}</div><div style="font-size:${big.i > 1 ? 58 : 44}px;font-weight:600;line-height:1.2;color:var(--brass)">${inDays(big.i)}</div><div style="font-size:17px;margin-top:4px">${G(big.d, { weekday: 'long', month: 'long', day: 'numeric' })}</div>`;
+  $('evs').innerHTML = up.filter(e => e !== big && !/Mid|Ramadan|Qadr/.test(e.n)).slice(0, 4).map(e => `<div class="ev"><div><b>${e.n}</b><small>${G(e.d, { weekday: 'long', month: 'long', day: 'numeric' })}</small></div><i>${inDays(e.i)}</i></div>`).join('');
+  $('adj').textContent = (adj > 0 ? '+' : adj < 0 ? '−' : '') + Math.abs(adj) + (Math.abs(adj) === 1 ? ' day' : ' days');
+}
+$('mprev').onclick = () => { anchor = firstOf(addDays(anchor, -1)); drawCal(); };
+$('mnext').onclick = () => { let d = addDays(anchor, 27); while (hij(d).m === hij(anchor).m) d = addDays(d, 1); anchor = d; drawCal(); };
+const setAdj = v => { adj = Math.max(-2, Math.min(2, v)); store.set('adj', adj); anchor = null; drawCal(); drawClock(); };
+$('am').onclick = () => setAdj(adj - 1); $('ap').onclick = () => setAdj(adj + 1);
+
+/* Sound. One audio element does everything: iPad Safari keeps an element allowed once it has been tapped on.
+   Between recitations it loops silence, so the athan can start by itself and AirPlay stays connected. */
+const A = document.createElement('audio'); A.setAttribute('x-webkit-airplay', 'allow'); A.setAttribute('playsinline', ''); A.preload = 'auto'; A.style.display = 'none'; document.body.appendChild(A);
+const SILENT = (() => { const n = 80000, b = new DataView(new ArrayBuffer(44 + n)), w = (o, s) => [...s].forEach((c, i) => b.setUint8(o + i, c.charCodeAt(0))); w(0, 'RIFF'); b.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true); b.setUint32(24, 8000, true); b.setUint32(28, 8000, true); b.setUint16(32, 1, true); b.setUint16(34, 8, true); w(36, 'data'); b.setUint32(40, n, true); for (let i = 0; i < n; i++) b.setUint8(44 + i, 128); return URL.createObjectURL(new Blob([b.buffer], { type: 'audio/wav' })); })();
+let started = false, mode = 'none', token = 0, blobs = {}, timer = 0;
+const warn = v => { $('warn').hidden = !v || !started || mode === 'athan'; };
+function idle() { mode = 'idle'; token++; A.loop = true; A.src = SILENT; return A.play().then(() => warn(false), e => { if (e.name === 'NotAllowedError') warn(true); }); }
+
+/* Your uploaded files. have[k] is null while unknown, [] when missing, else the list of parts. */
+const have = { athan: null, fajr: null, kahf: null, baqarah: null };
+async function head(u) { const r = await fetch(u, { method: 'HEAD', cache: 'no-cache' }); return r.ok && !/html/.test(r.headers.get('content-type') || '') ? { u, size: +r.headers.get('content-length') || 1 } : null; }
+const LABEL = { athan: 'Athan', fajr: 'Fajr athan', kahf: 'Al-Kahf', baqarah: 'Al-Baqarah' };
+/* Files chosen on the iPad are kept in the browser's own database on that iPad. */
+const local = {}; let readLocal = false;
+const db = (how, fn) => new Promise((ok, no) => { const q = indexedDB.open('athan-clock', 1); q.onupgradeneeded = () => q.result.createObjectStore('audio'); q.onerror = () => no(q.error); q.onsuccess = () => { const t = q.result.transaction('audio', how), x = fn(t.objectStore('audio')); t.oncomplete = () => { q.result.close(); ok(x.result); }; t.onerror = t.onabort = () => { q.result.close(); no(t.error); }; }; });
+const useLocal = (k, f) => { local[k] = [{ u: URL.createObjectURL(new Blob([f], { type: f.type || 'audio/mpeg' })), size: f.size }]; };
+let picking = '';
+$('files').onclick = e => { const b = e.target.closest('button'); if (b) { picking = b.dataset.k; $('pick').value = ''; $('pick').click(); } };
+$('pick').onchange = async () => {
+  const f = $('pick').files[0], k = picking; if (!f) return; $('fmsg').textContent = 'Saving ' + LABEL[k];
+  const t = document.createElement('audio'), u = URL.createObjectURL(f); t.preload = 'metadata';
+  const good = await new Promise(ok => { t.onloadedmetadata = () => ok(true); t.onerror = () => ok(false); setTimeout(() => ok(true), 8000); t.src = u; }); URL.revokeObjectURL(u);
+  if (!good) { $('fmsg').textContent = 'That file is not audio this iPad can play. Try an MP3.'; return; }
+  if (Q.playing && Q.k === k) pauseQ();
+  useLocal(k, f); have[k] = local[k]; if (k === 'kahf' || k === 'baqarah') { store.set('at.' + k, null); if (Q.k === k) Q.part = Q.pos = 0; } msg = '';
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); await db('readwrite', o => o.put(f, k)); $('fmsg').textContent = LABEL[k] + ' is saved on this iPad'; }
+  catch (e) { $('fmsg').textContent = LABEL[k] + ' works now but could not be saved. Free up space and choose it again.'; }
+  drawFiles(); drawQ(); drawKahf();
+};
+function drawFiles() { $('files').innerHTML = Object.keys(FILES).map(k => { const v = have[k], l = local[k]; return `<div><b>${LABEL[k]}</b><span class="${v && v.length ? '' : 'no'}">${l ? 'Ready, ' + Math.max(1, Math.round(l[0].size / 1e6)) + ' MB' : v && v.length ? 'Ready, from GitHub' : 'Not added'}</span><button data-k="${k}">${v && v.length ? 'Change file' : 'Choose file'}</button></div>`; }).join(''); }
+async function checkFiles() {
+  if (!readLocal) { try { for (const k in FILES) { const f = await db('readonly', o => o.get(k)); if (f && !local[k]) useLocal(k, f); } readLocal = true; } catch (e) {} }
+  for (const k in FILES) { if (local[k]) { have[k] = local[k]; continue; } try { const one = await head(FILES[k] + '.mp3'), l = one ? [one] : []; if (!one && (k === 'kahf' || k === 'baqarah')) for (let i = 1; i < 40; i++) { const x = await head(FILES[k] + '-' + i + '.mp3'); if (!x) break; l.push(x); } if (!local[k]) have[k] = l; } catch (e) {} }
+  drawFiles();
+  for (const k of ['athan', 'fajr']) if (!local[k] && !blobs[k] && have[k] && have[k].length) { try { const b = await (await fetch(have[k][0].u)).arrayBuffer(); blobs[k] = URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' })); } catch (e) {} }
+  drawQ(); drawKahf();
+}
+function playList(urls, my, ok, fail) {
+  let i = 0, stall = 0; const next = () => { clearTimeout(stall); if (my !== token) return; if (i >= urls.length) return fail(); A.loop = false; A.src = urls[i++]; const mine = i;
+    A.onerror = () => { if (mine === i) next(); }; stall = setTimeout(() => { if (my === token && mine === i && A.readyState < 3) next(); }, 12000);
+    A.play().then(() => { clearTimeout(stall); if (my === token) ok(); }, e => { if (my !== token || mine !== i) return; if (e.name === 'NotAllowedError') { clearTimeout(stall); fail(e); } else if (e.name !== 'AbortError') next(); }); };
+  next();
+}
+let calling = 0;
+function athan(i, test) {
+  if (Q.playing) { mark(); Q.resume = true; }
+  const my = ++token, n = now(); mode = 'athan'; calling = i; warn(false); A.pause(); $('hadith').hidden = true;
+  $('aar').textContent = test ? 'الأذان' : NAR[i]; $('aen').textContent = test ? (i === 0 ? 'Fajr test' : 'Athan test') : NAMES[i];
+  $('at').textContent = hm(n).join(' '); const h = hij(n); $('ad').textContent = `${h.d} ${MEN[h.m - 1]} ${h.y} · ${G(n, { weekday: 'long', month: 'long', day: 'numeric' })}`;
+  $('as').textContent = 'Loading athan'; $('astop').textContent = 'Stop athan'; $('start').hidden = true; $('athan').hidden = false; fit();
+  clearTimeout(timer); timer = setTimeout(endAthan, 8 * 6e4);
+  const L = k => local[k] ? [local[k][0].u] : [FILES[k] + '.mp3'].concat(blobs[k] || []);
+  playList(i === 0 && !(have.fajr && !have.fajr.length) ? L('fajr').concat(L('athan')) : L('athan'), my, () => { $('as').textContent = 'Athan is playing'; },
+    e => { $('as').textContent = e ? 'Sound is blocked. Tap close, then turn sound on' : 'Could not play the athan. Check it under Audio files'; $('astop').textContent = 'Close'; clearTimeout(timer); timer = setTimeout(endAthan, 3 * 6e4); });
+}
+function endAthan() { clearTimeout(timer); if (mode !== 'athan') return; mode = 'none'; $('athan').hidden = true; show('clock'); showHadith(calling); fit(); if (Q.resume) { Q.resume = false; playQ(); } else idle(); }
+$('astop').onclick = endAthan;
+A.onended = () => { if (mode === 'athan') endAthan(); else if (mode === 'quran') { if (Q.part + 1 < parts().length) { Q.part++; Q.pos = 0; playQ(); } else { Q.part = 0; Q.pos = 0; keep(); Q.playing = false; msg = ''; idle(); drawQ(); drawKahf(); } } };
+
+/* Hadith after the athan. All from Sahih al-Bukhari: [number, narrator, Arabic excerpt, meaning in plain English] */
+const H = {
+  8: ['Ibn Umar', 'بُنِيَ الإِسْلاَمُ عَلَى خَمْسٍ', 'Islam rests on five things: the testimony of faith, prayer, zakat, Hajj and fasting Ramadan.'],
+  10: ['Abdullah ibn Amr', 'الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ', 'A Muslim is one whose tongue and hand leave other Muslims safe.'],
+  13: ['Anas', 'لا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ', 'None of you truly believes until you want for your brother what you want for yourself.'],
+  37: ['Abu Huraira', 'مَنْ قَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ', 'Whoever stands in prayer through the nights of Ramadan, with faith and hoping for reward, is forgiven their past sins.'],
+  39: ['Abu Huraira', 'إِنَّ الدِّينَ يُسْرٌ، وَلَنْ يُشَادَّ الدِّينَ أَحَدٌ إِلاَّ غَلَبَهُ', 'This religion is ease. Whoever makes it too hard on themselves will be overcome by it.'],
+  527: ['Abdullah ibn Mas‘ud', 'الصَّلاَةُ عَلَى وَقْتِهَا', 'Asked which deed Allah loves most, the Prophet ﷺ named prayer at its time, then kindness to parents, then striving in Allah’s cause.'],
+  528: ['Abu Huraira', 'فَذَلِكَ مِثْلُ الصَّلَوَاتِ الْخَمْسِ، يَمْحُو اللَّهُ بِهَا الْخَطَايَا', 'If a river ran by your door and you washed in it five times a day, no dirt would remain. So it is with the five prayers: Allah wipes away sins with them.'],
+  552: ['Ibn Umar', 'الَّذِي تَفُوتُهُ صَلاَةُ الْعَصْرِ كَأَنَّمَا وُتِرَ أَهْلَهُ وَمَالَهُ', 'Missing the Asr prayer is like being robbed of your family and your wealth.'],
+  553: ['Buraida', 'مَنْ تَرَكَ صَلاَةَ الْعَصْرِ فَقَدْ حَبِطَ عَمَلُهُ', 'Whoever abandons the Asr prayer, their deeds come to nothing.'],
+  554: ['Jarir ibn Abdullah', 'إِنَّكُمْ سَتَرَوْنَ رَبَّكُمْ كَمَا تَرَوْنَ هَذَا الْقَمَرَ', 'You will see your Lord as you see this full moon. So do all you can to keep the prayers before sunrise and before sunset.'],
+  555: ['Abu Huraira', 'يَتَعَاقَبُونَ فِيكُمْ مَلاَئِكَةٌ بِاللَّيْلِ وَمَلاَئِكَةٌ بِالنَّهَارِ، وَيَجْتَمِعُونَ فِي صَلاَةِ الْفَجْرِ وَصَلاَةِ الْعَصْرِ', 'Angels of the night and angels of the day take turns among you, and they meet at the Fajr and Asr prayers.'],
+  559: ['Rafi‘ ibn Khadij', '', 'We used to pray Maghrib with the Prophet ﷺ, and afterwards there was still light enough to see where an arrow would land.'],
+  574: ['Abu Musa', 'مَنْ صَلَّى الْبَرْدَيْنِ دَخَلَ الْجَنَّةَ', 'Whoever prays the two cool prayers, Fajr and Asr, will enter Paradise.'],
+  611: ['Abu Sa‘id al-Khudri', 'إِذَا سَمِعْتُمُ النِّدَاءَ فَقُولُوا مِثْلَ مَا يَقُولُ الْمُؤَذِّنُ', 'When you hear the call to prayer, repeat what the muezzin says.'],
+  615: ['Abu Huraira', 'لَوْ يَعْلَمُ النَّاسُ مَا فِي النِّدَاءِ وَالصَّفِّ الأَوَّلِ …', 'If people knew the reward in the call to prayer and the first row, they would draw lots for it. If they knew the reward in Isha and Fajr, they would come even crawling.'],
+  645: ['Abdullah ibn Umar', 'صَلاَةُ الْجَمَاعَةِ تَفْضُلُ صَلاَةَ الْفَذِّ بِسَبْعٍ وَعِشْرِينَ دَرَجَةً', 'Prayer in congregation is twenty-seven degrees better than prayer alone.'],
+  662: ['Abu Huraira', 'مَنْ غَدَا إِلَى الْمَسْجِدِ وَرَاحَ أَعَدَّ اللَّهُ لَهُ نُزُلَهُ مِنَ الْجَنَّةِ كُلَّمَا غَدَا أَوْ رَاحَ', 'Each time a person goes to the mosque, morning or evening, Allah prepares a place of welcome for them in Paradise.'],
+  881: ['Abu Huraira', 'مَنِ اغْتَسَلَ يَوْمَ الْجُمُعَةِ غُسْلَ الْجَنَابَةِ ثُمَّ رَاحَ فَكَأَنَّمَا قَرَّبَ بَدَنَةً', 'Bathe on Friday and go early to the prayer: those who go first are as if they offered a camel, and the reward lessens for each hour after.'],
+  883: ['Salman al-Farsi', 'لاَ يَغْتَسِلُ رَجُلٌ يَوْمَ الْجُمُعَةِ، وَيَتَطَهَّرُ مَا اسْتَطَاعَ مِنْ طُهْرٍ …', 'Whoever bathes on Friday, goes to the prayer without pushing between people, prays and listens quietly to the imam is forgiven until the next Friday.'],
+  929: ['Abu Huraira', 'إِذَا كَانَ يَوْمُ الْجُمُعَةِ، وَقَفَتِ الْمَلاَئِكَةُ عَلَى بَابِ الْمَسْجِدِ يَكْتُبُونَ الأَوَّلَ فَالأَوَّلَ', 'On Friday, angels stand at the mosque door writing down who arrives, first by first. When the imam comes out they close their pages and listen.'],
+  935: ['Abu Huraira', 'فِيهِ سَاعَةٌ لاَ يُوَافِقُهَا عَبْدٌ مُسْلِمٌ، وَهْوَ قَائِمٌ يُصَلِّي، يَسْأَلُ اللَّهَ تَعَالَى شَيْئًا إِلاَّ أَعْطَاهُ إِيَّاهُ', 'On Friday there is a short time when any Muslim who is praying and asks Allah for something will be given it.'],
+  951: ['Al-Bara', 'إِنَّ أَوَّلَ مَا نَبْدَأُ مِنْ يَوْمِنَا هَذَا أَنْ نُصَلِّيَ', 'On this day of Eid we begin with the prayer, and then we offer the sacrifice.'],
+  953: ['Anas ibn Malik', 'لاَ يَغْدُو يَوْمَ الْفِطْرِ حَتَّى يَأْكُلَ تَمَرَاتٍ', 'On the day of Eid al-Fitr the Prophet ﷺ would not go out until he had eaten some dates, an odd number of them.'],
+  969: ['Ibn Abbas', 'مَا الْعَمَلُ فِي أَيَّامِ الْعَشْرِ أَفْضَلَ مِنَ الْعَمَلِ فِي هَذِهِ', 'No good deeds are better than those done in these first ten days of Dhul Hijjah.'],
+  1142: ['Abu Huraira', 'يَعْقِدُ الشَّيْطَانُ عَلَى قَافِيَةِ رَأْسِ أَحَدِكُمْ إِذَا هُوَ نَامَ ثَلاَثَ عُقَدٍ', 'Satan ties three knots on the sleeper’s head. Remembering Allah undoes one, wudu another and prayer the last, and you wake energetic and in good spirits.'],
+  1145: ['Abu Huraira', 'يَنْزِلُ رَبُّنَا تَبَارَكَ وَتَعَالَى كُلَّ لَيْلَةٍ إِلَى السَّمَاءِ الدُّنْيَا', 'In the last third of every night our Lord descends to the lowest heaven and asks: who is calling on Me, who is asking of Me, who is seeking My forgiveness?'],
+  1182: ['Aisha', 'كَانَ لاَ يَدَعُ أَرْبَعًا قَبْلَ الظُّهْرِ وَرَكْعَتَيْنِ قَبْلَ الْغَدَاةِ', 'The Prophet ﷺ never left four rak‘ahs before Dhuhr and two before Fajr.'],
+  1894: ['Abu Huraira', 'الصِّيَامُ جُنَّةٌ، فَلاَ يَرْفُثْ وَلاَ يَجْهَلْ', 'Fasting is a shield. So avoid foul speech and quarrels, and if someone provokes you, say: I am fasting.'],
+  1896: ['Sahl', 'إِنَّ فِي الْجَنَّةِ بَابًا يُقَالُ لَهُ الرَّيَّانُ، يَدْخُلُ مِنْهُ الصَّائِمُونَ يَوْمَ الْقِيَامَةِ', 'Paradise has a gate called Ar-Rayyan. On the Day of Resurrection those who fasted will enter through it, and no one else.'],
+  1899: ['Abu Huraira', 'إِذَا دَخَلَ شَهْرُ رَمَضَانَ فُتِّحَتْ أَبْوَابُ السَّمَاءِ', 'When Ramadan begins, the gates of heaven are opened, the gates of Hell are closed and the devils are chained.'],
+  1901: ['Abu Huraira', 'مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ', 'Whoever fasts Ramadan with faith and hoping for reward is forgiven their past sins.'],
+  1903: ['Abu Huraira', 'مَنْ لَمْ يَدَعْ قَوْلَ الزُّورِ وَالْعَمَلَ بِهِ فَلَيْسَ لِلَّهِ حَاجَةٌ فِي أَنْ يَدَعَ طَعَامَهُ وَشَرَابَهُ', 'If someone does not give up false words and false deeds, Allah has no need of them giving up food and drink.'],
+  1904: ['Abu Huraira', 'كُلُّ عَمَلِ ابْنِ آدَمَ لَهُ إِلاَّ الصِّيَامَ، فَإِنَّهُ لِي، وَأَنَا أَجْزِي بِهِ', 'Allah said: every deed of the child of Adam is for them, except fasting. It is for Me, and I Myself will reward it.'],
+  1923: ['Anas ibn Malik', 'تَسَحَّرُوا فَإِنَّ فِي السَّحُورِ بَرَكَةً', 'Eat suhoor, for there is blessing in it.'],
+  1933: ['Abu Huraira', 'إِذَا نَسِيَ فَأَكَلَ وَشَرِبَ فَلْيُتِمَّ صَوْمَهُ، فَإِنَّمَا أَطْعَمَهُ اللَّهُ وَسَقَاهُ', 'Whoever forgets and eats or drinks while fasting should complete the fast. It was Allah who fed them and gave them drink.'],
+  1957: ['Sahl ibn Sa‘d', 'لاَ يَزَالُ النَّاسُ بِخَيْرٍ مَا عَجَّلُوا الْفِطْرَ', 'People will remain in goodness as long as they do not delay breaking the fast.'],
+  1969: ['Aisha', 'وَمَا رَأَيْتُهُ أَكْثَرَ صِيَامًا مِنْهُ فِي شَعْبَانَ', 'I never saw the Prophet ﷺ fast more in any month than he did in Sha’ban.'],
+  1981: ['Abu Huraira', 'أَوْصَانِي خَلِيلِي صلى الله عليه وسلم بِثَلاَثٍ', 'My close friend, the Prophet ﷺ, advised me to do three things: fast three days each month, pray two rak‘ahs of Duha, and pray Witr before sleeping.'],
+  2004: ['Ibn Abbas', 'فَأَنَا أَحَقُّ بِمُوسَى مِنْكُمْ', 'The Prophet ﷺ found the day of Ashura being fasted in honor of Moses. He said he had more right to Moses, so he fasted it and told the Muslims to fast it.'],
+  2017: ['Aisha', 'تَحَرَّوْا لَيْلَةَ الْقَدْرِ فِي الْوِتْرِ مِنَ الْعَشْرِ الأَوَاخِرِ مِنْ رَمَضَانَ', 'Look for Laylat al-Qadr in the odd nights of the last ten nights of Ramadan.'],
+  2024: ['Aisha', 'إِذَا دَخَلَ الْعَشْرُ شَدَّ مِئْزَرَهُ، وَأَحْيَا لَيْلَهُ، وَأَيْقَظَ أَهْلَهُ', 'When the last ten nights came, the Prophet ﷺ worked harder in worship, stayed up through the night and woke his family.'],
+  5009: ['Abu Mas‘ud', 'مَنْ قَرَأَ بِالآيَتَيْنِ مِنْ آخِرِ سُورَةِ الْبَقَرَةِ فِي لَيْلَةٍ كَفَتَاهُ', 'Whoever recites the last two verses of Surah Al-Baqarah at night, they will be enough for them.'],
+  5011: ['Al-Bara', 'تِلْكَ السَّكِينَةُ تَنَزَّلَتْ بِالْقُرْآنِ', 'A man was reciting Surah Al-Kahf when a cloud drew near him. The Prophet ﷺ said: that was tranquility, sent down because of the Qur’an.'],
+  5017: ['Aisha', 'كَانَ إِذَا أَوَى إِلَى فِرَاشِهِ كُلَّ لَيْلَةٍ جَمَعَ كَفَّيْهِ ثُمَّ نَفَثَ فِيهِمَا', 'Every night at bedtime the Prophet ﷺ recited Al-Ikhlas, Al-Falaq and An-Nas into his cupped hands and wiped them over his body, three times.'],
+  5027: ['Uthman', 'خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ', 'The best of you are those who learn the Qur’an and teach it.'],
+  5986: ['Anas ibn Malik', 'فَلْيَصِلْ رَحِمَهُ', 'Whoever would like more provision and a longer life should keep close ties with their family.'],
+  6011: ['An-Nu‘man ibn Bashir', 'كَمَثَلِ الْجَسَدِ', 'In their mercy, love and kindness, believers are like one body: when one part hurts, the rest shares its sleeplessness and fever.'],
+  6018: ['Abu Huraira', 'فَلاَ يُؤْذِ جَارَهُ', 'Whoever believes in Allah and the Last Day should not harm their neighbor, should honor their guest, and should say what is good or stay silent.'],
+  6021: ['Jabir ibn Abdullah', 'كُلُّ مَعْرُوفٍ صَدَقَةٌ', 'Every act of kindness is charity.'],
+  6312: ['Hudhaifa', 'بِاسْمِكَ أَمُوتُ وَأَحْيَا', 'When the Prophet ﷺ went to bed he would say: in Your name I die and I live. On waking, he praised Allah for giving life back after sleep.'],
+  6412: ['Ibn Abbas', 'نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ', 'There are two blessings that many people waste: health and free time.'],
+  6416: ['Abdullah ibn Umar', 'كُنْ فِي الدُّنْيَا كَأَنَّكَ غَرِيبٌ، أَوْ عَابِرُ سَبِيلٍ', 'Be in this world as if you were a stranger, or a traveler passing through.'],
+  6464: ['Aisha', 'أَنَّ أَحَبَّ الأَعْمَالِ أَدْوَمُهَا إِلَى اللَّهِ، وَإِنْ قَلَّ', 'The deeds Allah loves most are those done steadily, even if they are small.']
+};
+// Order of prayers: Fajr, Sunrise (unused), Dhuhr, Asr, Maghrib, Isha
+const DAILY = [[574, 1142, 554, 662, 555, 615, 6464, 39], [], [527, 528, 1182, 8, 39, 6021, 10, 645], [552, 555, 553, 574, 6412, 6011, 528, 645], [6416, 559, 13, 611, 6018, 5986, 645, 5027], [1145, 5009, 5017, 615, 6312, 5027]];
+const RAMADAN = [[1923, 1901, 1894], [], [1903, 1896, 1933, 1899], [1904, 1894, 1903, 1896], [1957, 1904, 1901], [37, 1145, 1901]];
+const FRIDAY = [[881, 883], [], [935, 929], [935, 5011], null, null];
+function hadithFor(i, n = now()) {
+  const h = hij(n), k = Math.round(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / DAY), one = a => a[k % a.length], wk = a => a[Math.floor(k / 7) % a.length];
+  if (h.m === 9) { if (h.d === 1 && i === 0) return 1899; if (h.d >= 20 && i >= 4 && !(i === 4 && k % 2)) return i === 4 ? 2017 : one([2024, 2017, 37]); if (n.getDay() === 5 && i === 2) return wk(FRIDAY[2]); return one(RAMADAN[i]); }
+  if (h.m === 10 && h.d === 1 && i === 0) return 953;
+  if (h.m === 12 && h.d === 10 && i === 0) return 951;
+  if (h.m === 12 && h.d < 10 && (i === 0 || i === 4)) return 969;
+  if (h.m === 1 && (h.d === 9 || h.d === 10) && (i === 0 || i === 5)) return 2004;
+  if (n.getDay() === 5 && FRIDAY[i]) return wk(FRIDAY[i]);
+  if (h.d >= 12 && h.d <= 14 && i === 5) return 1981;   // night before each white day
+  if (h.m === 8 && i === 2 && h.d % 5 === 1) return 1969;
+  return one(DAILY[i]);
+}
+function showHadith(i) {
+  const no = hadithFor(i), [who, ar, en] = H[no], a = $('har');
+  $('htop').textContent = 'Hadith after ' + NAMES[i]; a.textContent = ar; a.hidden = !ar; a.style.fontSize = (ar.length > 105 ? 46 : ar.length > 60 ? 54 : 66) + 'px';
+  $('hen').textContent = en; $('hen').style.fontSize = (en.length > 130 ? 36 : ar ? 42 : 46) + 'px'; $('hsrc').textContent = 'Sahih al-Bukhari ' + no + ' · Narrated by ' + who;
+  $('hadith').hidden = false; clearTimeout(timer); timer = setTimeout(closeHadith, HADITH_MINUTES * 6e4);
+}
+function closeHadith() { clearTimeout(timer); $('hadith').hidden = true; }
+$('hclose').onclick = closeHadith;
+
+/* Al-Kahf and Al-Baqarah, from your uploaded files */
+const SU = { kahf: [18, 'Al-Kahf', 'الكهف', 'For Fridays'], baqarah: [2, 'Al-Baqarah', 'البقرة', 'Continues where you stopped'] };
+const Q = { k: 'kahf', part: 0, pos: 0, playing: false, resume: false };
+const parts = () => have[Q.k] || [];
+const IC = { play: '<path d="M10 4V30L30 17Z"/>', pause: '<rect x="7" y="5" width="7" height="24"/><rect x="20" y="5" width="7" height="24"/>' };
+let msg = '', held = false;
+const keep = () => store.set('at.' + Q.k, { part: Q.part, pos: Q.pos, day: now().toDateString() });
+const mark = () => { if (mode === 'quran' && A.readyState > 0) Q.pos = A.currentTime; keep(); };
+function choose(k) { if (Q.playing) mark(); Q.k = k; const s = store.get('at.' + k, null); Q.part = s ? s.part : 0; Q.pos = s ? s.pos : 0; if (k === 'kahf' && s && s.day !== now().toDateString()) Q.part = Q.pos = 0; }
+const whole = f => { const p = parts(), t = p.reduce((a, x) => a + x.size, 0) || 1; return (p.slice(0, Q.part).reduce((a, x) => a + x.size, 0) + f * (p[Q.part] || { size: 0 }).size) / t; };
+/* The surah button on the clock: play, pause or continue without leaving the clock. */
+const slot = () => Q.playing || (held && !(now().getDay() === 5 && Q.k !== 'kahf')) ? Q.k : now().getDay() === 5 ? 'kahf' : '';
+function drawKahf() { const k = slot(), b = $('kahf'); b.hidden = !k; $('clock').classList.toggle('fri', !!k); if (!k) return; const n = 'Surah ' + SU[k][1], same = Q.k === k; b.textContent = Q.playing ? 'Pause ' + n : have[k] && !have[k].length ? 'Add the ' + SU[k][1] + ' file first' : same && msg ? 'Could not play. Tap to retry' : same && held ? 'Continue ' + n : 'Play ' + n; }
+function drawQ() {
+  $('play').innerHTML = `<svg width="84" height="84" viewBox="0 0 84 84">${P(star(42, 42, 41), C.PANEL, C.GOLD, 2)}<g transform="translate(26 26) scale(.95)" fill="${C.GREEN}">${Q.playing ? IC.pause : IC.play}</g></svg>`; $('play').setAttribute('aria-label', Q.playing ? 'Pause' : 'Play');
+  $('qmsg').textContent = msg || 'The clock stays on while it plays. It stops for the athan, then continues'; $('navq').textContent = Q.playing ? 'Qur’an ▸' : 'Qur’an';
+  $('list').innerHTML = Object.keys(SU).map(k => `<button data-k="${k}" class="${k === Q.k ? 'on' : ''}"><span class="ar" lang="ar">${SU[k][2]}</span><b>${SU[k][1]}</b><small>${SU[k][3]}</small>${have[k] && !have[k].length ? '<small>Not added yet</small>' : ''}</button>`).join('');
+}
+function playQ(frac) {
+  if (mode === 'athan') return; const p = parts();
+  if (!p.length) { Q.playing = false; msg = 'Add this surah under Audio files'; if (mode !== 'idle') idle(); drawQ(); drawKahf(); if (have[Q.k]) checkFiles(); return; }
+  if (Q.part >= p.length) Q.part = Q.pos = 0;
+  mode = 'quran'; Q.playing = true; held = false; msg = 'Loading'; const my = ++token, at = Q.pos; drawQ(); drawKahf(); warn(false);
+  if (at || frac) A.addEventListener('loadedmetadata', () => { if (my === token) A.currentTime = frac ? frac * A.duration : at; }, { once: true });
+  playList([p[Q.part].u], my, () => { msg = ''; drawQ(); drawKahf(); }, e => { Q.playing = false; idle(); msg = e ? 'Sound is blocked. Tap play again' : 'Could not play this file. Try choosing it again'; drawQ(); drawKahf(); });
+}
+function pauseQ() { mark(); Q.playing = false; held = true; msg = ''; idle(); drawQ(); drawKahf(); }
+const start = () => { playQ(); if (Q.playing) show('clock'); };   // the clock stays on while a surah plays
+$('play').onclick = () => Q.playing ? pauseQ() : start();
+$('kahf').onclick = () => { if (Q.playing) return pauseQ(); const k = slot(); if (have[k] && !have[k].length) return $('tofiles').click(); choose(k); playQ(); };
+$('list').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.k === Q.k && Q.playing) return show('clock'); choose(b.dataset.k); start(); };
+$('over').onclick = () => { Q.part = Q.pos = 0; keep(); if (Q.playing) playQ(); else bar(0); };
+const jump = d => { if (mode !== 'quran' || !isFinite(A.duration)) return; const t = A.currentTime + d; if (t < 0 && Q.part) { Q.part--; playQ(.98); } else if (t > A.duration - 1) A.currentTime = A.duration - .5; else A.currentTime = Math.max(0, t); };
+$('back').onclick = () => jump(-30); $('fwd').onclick = () => jump(30);
+const air = () => { if (A.webkitShowPlaybackTargetPicker) A.webkitShowPlaybackTargetPicker(); else { msg = 'AirPlay is only available on Apple devices'; drawQ(); } };
+$('air').onclick = air; $('nava').onclick = air;
+A.addEventListener('webkitcurrentplaybacktargetiswirelesschanged', () => { const on = A.webkitCurrentPlaybackTargetIsWireless; for (const b of ['air', 'nava']) $(b).textContent = on ? 'AirPlay ✓' : 'AirPlay'; });
+let seeking = false; const seekBar = $('seek'), bar = f => { seekBar.value = f * 1000; seekBar.style.setProperty('--p', f * 100 + '%'); };
+seekBar.oninput = () => { seeking = true; seekBar.style.setProperty('--p', seekBar.value / 10 + '%'); };
+seekBar.onchange = () => { seeking = false; const p = parts(); if (mode !== 'quran' || !p.length) return; let f = seekBar.value / 1000 * p.reduce((a, x) => a + x.size, 0), i = 0; while (i < p.length - 1 && f > p[i].size) f -= p[i++].size; f = Math.min(.999, f / p[i].size); if (i === Q.part && isFinite(A.duration)) A.currentTime = f * A.duration; else { Q.part = i; Q.pos = 0; playQ(f); } };
+let saved = 0;
+A.ontimeupdate = () => { if (mode !== 'quran' || !isFinite(A.duration) || !A.duration) return; if (Date.now() - saved > 5000) { saved = Date.now(); mark(); } if (seeking || $('quran').hidden) return; bar(whole(A.currentTime / A.duration)); };
+
+/* Screens, start, and the once-a-second check */
+function show(id) { for (const s of ['clock', 'cal', 'quran']) $(s).hidden = s !== id; if (id === 'cal') { anchor = null; drawCal(); } if (id === 'quran') drawQ(); }
+document.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => show(b.dataset.go); });
+function fit() { const w = innerWidth, h = innerHeight, k = Math.min(w / 1080, h / 810); $('stage').style.transform = `scale(${k}) translate(-50%,-50%)`; document.body.className = !$('athan').hidden || !$('start').hidden ? 'green' : ''; }
+addEventListener('resize', fit); fit();
+let lock = null; async function wake() { try { if ('wakeLock' in navigator && document.visibilityState === 'visible' && (!lock || lock.released)) lock = await navigator.wakeLock.request('screen'); } catch (e) {} }
+function begin() { started = true; $('start').hidden = true; fit(); wake(); checkFiles(); }
+$('go').onclick = () => { const first = !started; begin(); if (first) idle(); };
+$('tofiles').onclick = () => { $('fmsg').textContent = ''; $('go').textContent = 'Back to clock'; show('clock'); $('start').hidden = false; fit(); };
+$('t1').onclick = () => { begin(); athan(2, true); }; $('t2').onclick = () => { begin(); athan(0, true); };
+$('warn').onclick = () => idle();
+let lastMin = '', fired = '', lastTry = 0;
+function tick() {
+  const n = now(), key = n.toDateString() + n.getHours() + ':' + n.getMinutes();
+  if (key !== lastMin) { const newDay = lastMin && !lastMin.startsWith(n.toDateString()); lastMin = key; drawClock(); if (newDay && !$('cal').hidden) { anchor = null; drawCal(); } if (n.getMinutes() % 10 === 0 && started) checkFiles(); }
+  if (!started) return;
+  times(n).forEach((t, i) => { const d = n - t; if (i !== 1 && d >= 0 && d < 9e4 && fired !== t.getTime() + '') { fired = t.getTime() + ''; athan(i); } });
+  if (mode === 'idle' && A.paused && Date.now() - lastTry > 5000) { lastTry = Date.now(); idle(); }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { wake(); tick(); } });
+choose('kahf'); drawFiles(); drawClock(); drawQ(); checkFiles(); tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
