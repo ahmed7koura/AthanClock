@@ -63,7 +63,7 @@ input[type=time]{height:46px;min-width:140px;border:1px solid var(--brass);borde
 #hlist{width:100%;direction:rtl;font-family:Amiri,serif}#hlist .it{display:flex;align-items:center;gap:22px;border-top:1px solid var(--hair);padding:7px 10px;text-align:right;font-weight:700}#hlist .it:first-child{border-top:0}#hlist .it>span{flex:1;line-height:1.5}#hlist .it i{font-style:normal;font:600 24px 'El Messiri',Georgia,serif;color:var(--brass);direction:ltr;white-space:nowrap}#hlist .mid{text-align:center;padding:18px 10px}#hlist .mid>span{text-wrap:balance;line-height:1.7}#hlist .sn{color:var(--brass)}
 #hlist .tri{flex:1;display:flex;justify-content:space-between;gap:14px}#hlist .tri div{display:flex;align-items:center;gap:12px}
 #clock #mid{left:162px;width:420px}
-#clock #mid{top:312px}#clock #time{font-size:158px;letter-spacing:-4px}#clock #lab.ar{font-size:29px!important}#clock #left{font-size:42px}#clock #mid.soon #left{font-size:50px;line-height:1.1}
+#clock #mid{top:312px}#clock #time{font-size:158px;letter-spacing:-4px}#clock #lab.ar{font-size:29px!important}#mid.hold #left{display:none}#clock #mid.hold #lab{white-space:pre-line;font-size:36px!important;line-height:1.15;color:#F3E3B5;font-weight:700;margin-top:6px}#clock #mid.hold #lab.ar{font-size:42px!important;line-height:1.2;margin-top:0}#clock #left{font-size:42px;font-variant-numeric:tabular-nums;white-space:nowrap}#clock #mid.soon #left{font-size:50px;line-height:1.1}
 /* calendar */
 #grid{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:6px}
 .day{position:relative;border:1px solid var(--hair);background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
@@ -246,6 +246,7 @@ const HOME = { name: 'Vienna', area: 'Virginia', lat: 38.9012, lng: -77.2653 };
 const FAJR_ANGLE = 15, ISHA_ANGLE = 15;       // ISNA
 const ASR_SHADOW = 1;                         // 1 = Standard, 2 = Hanafi
 
+const HOLD_MINUTES = 30;                      // how long 'time to pray' stays before the next countdown starts
 const SOON_MINUTES = 10;                      // the middle of the clock turns green this long before a prayer
 const HADITH_MINUTES = 10;                    // how long the hadith stays after each athan
 // Audio is normally added on the iPad: start screen, Choose file. It stays on that iPad.
@@ -299,6 +300,9 @@ function times(date) {
 const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12);
 const hm = d => [(d.getHours() + 11) % 12 + 1 + ':' + String(d.getMinutes()).padStart(2, '0'), d.getHours() < 12 ? 'AM' : 'PM'];
 const span = ms => { const m = Math.max(1, Math.ceil(ms / 6e4)), h = Math.floor(m / 60); return h ? h + ' h ' + (m % 60) + ' min' : m + ' min'; };
+
+/* Under 20 minutes the countdown shows seconds */
+const spanS = ms => { if (ms >= 12e5) return span(ms); const t = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(t / 60), c = t % 60; return m ? m + ' min ' + String(c).padStart(2, '0') + ' s' : c + ' s'; };
 
 /* Hijri dates */
 const MEN = ['Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani', 'Jumada al-Ula', 'Jumada al-Akhirah', 'Rajab', 'Sha’ban', 'Ramadan', 'Shawwal', 'Dhul Qa’dah', 'Dhul Hijjah'];
@@ -368,19 +372,43 @@ function baseState() {
   const h = hij(n), ram = h.m === 9;
   const A4 = show4.p !== 'en'; let label = A4 ? 'متبقي على ' + NAR[nxt] : NAMES[nxt] + ' in', target = nt;
   if (ram && cur >= 0 && cur < 4) { label = A4 ? 'متبقي على الإفطار' : 'Iftar in'; target = t[4]; } else if (ram && nxt === 0) label = A4 ? 'متبقي على نهاية السحور' : 'Suhoor ends in';
-  return { n, t, cur: cur < 0 ? 5 : cur, early: cur < 0, nxt, h, ram, label, left: span(target - T), soon: target - T <= SOON_MINUTES * 6e4, target: +target };
+  return { n, t, cur: cur < 0 ? 5 : cur, early: cur < 0, nxt, h, ram, label, left: spanS(target - T), soon: target - T <= SOON_MINUTES * 6e4, target: +target };
 }
 function state() {
   const s = baseState(), { n, t } = s, T = +n, A4 = show4.p !== 'en'; s.hl = s.nxt; s.jum = jumuah(n);
-  const set = (ar, en, x) => { s.label = A4 ? 'متبقي على ' + ar : en + ' in'; s.left = span(x - T); s.target = +x; s.soon = x - T <= SOON_MINUTES * 6e4; };
-  const j = s.jum.find(x => x > T), iq = s.early ? null : iqamaAt(s.cur, n, t);
-  if (iq && iq > T) { set('الإقامة', 'Iqama', iq); s.soon = true; s.hl = s.cur; }
-  else if (j && T >= t[1]) { set('الجمعة', 'Jumu’ah', j); s.hl = 2; }
+  const set = (ar, en, x) => { s.label = A4 ? 'متبقي على ' + ar : en + ' in'; s.left = spanS(x - T); s.target = +x; s.soon = x - T <= SOON_MINUTES * 6e4; };
+  const j = s.jum.find(x => x > T), iq = s.early ? null : iqamaAt(s.cur, n, t), jp = s.jum.filter(x => x <= T).pop();
+  if (iq && iq > T) { set('الإقامة', 'Iqama', iq); s.soon = true; s.hl = s.cur; return s; }
+  /* At zero it is time to pray. No countdown until HOLD_MINUTES have passed. */
+  const began = jp && (s.cur === 2 || jp > t[s.cur]) ? jp : s.early || s.cur === 1 || (s.cur === 2 && j) ? null : t[s.cur], hold = began && Math.max(+began + HOLD_MINUTES * 6e4, iq ? +iq + 15 * 6e4 : 0);
+  if (began && T < hold) { const f = jp && began === jp; s.hold = true; s.soon = true; s.hl = f ? 2 : s.cur; s.label = A4 ? 'حان وقت صلاة\n' + (f ? 'الجمعة' : NAR[s.cur]) : 'Time for\n' + (f ? 'Jumu’ah' : NAMES[s.cur]); s.left = ''; s.target = 0; return s; }
+  if (j && T >= t[1]) { set('الجمعة', 'Jumu’ah', j); s.hl = 2; }
   return s;
 }
 const lastThird = () => { const n = now(), t = times(n), late = n >= t[4], m = late ? t[4] : times(addDays(n, -1))[4], f = late ? times(addDays(n, 1))[0] : t[0]; return n < t[0] || late ? new Date(+m + (f - m) * 2 / 3) : null; };
 const pname = (i, fri) => i === 9 || (i === 2 && fri) ? pn(i === 9 ? 'التراويح' : 'الجمعة', i === 9 ? 'Taraweeh' : 'Jumu’ah') : pn(NAR[i], NAMES[i]);
 const pn = (ar, en) => show4.p === 'ar' ? `<div class="ar only" lang="ar">${ar}</div>` : show4.p === 'en' ? `<b class="big">${en}</b>` : `<div><b>${en}</b><div class="ar" lang="ar">${ar}</div></div>`;
+/* The arc of time left. Where it reaches on the dial, as [minutes left, o'clock mark]:
+   hours from 11 o'clock down to 4 o'clock, then 20 minutes at 4, 15 at 3, 10 at 2 and zero at the top. */
+const MARKS = [[0, 0], [10, 2], [15, 3], [20, 4], [60, 5], [150, 6], [300, 7], [480, 8], [560, 9], [640, 10], [720, 11]];
+const markAt = m => { if (m >= 720) return 11; let k = 0; while (m > MARKS[k + 1][0]) k++; const [a, x] = MARKS[k], [c, y] = MARKS[k + 1]; return x + (m - a) / (c - a) * (y - x); };
+const tone = mark => { const S = [[0, 200, 58, 46], [1.7, 210, 74, 50], [2.3, 224, 134, 56], [2.8, 226, 142, 58], [3.3, 232, 198, 76], [3.8, 226, 200, 82], [4.7, 112, 176, 108], [11, 78, 160, 116]]; let k = 0; while (k < S.length - 2 && mark > S[k + 1][0]) k++; const a = S[k], c = S[k + 1], u = Math.max(0, Math.min(1, (mark - a[0]) / (c[0] - a[0]))); return `rgb(${[1, 2, 3].map(q => Math.round(a[q] + (c[q] - a[q]) * u))})`; };
+const flat = m => m > 20 ? '#5FAE80' : m > 15 ? '#E8C84E' : m > 10 ? '#E08A3C' : '#D04A38';
+function drawArc(ms) {
+  const g = $('steps'); if (!g) return; const m = ms / 6e4, len = Math.max(.6, markAt(m) * 30), rr = 224; let b = '';
+  const pt = (a, q) => (q * Math.sin(a * R)).toFixed(1) + ' ' + (-q * Math.cos(a * R)).toFixed(1);
+  for (let a = 0; a < len; a += 2) b += P(arc(rr, a, Math.min(len, a + 2.3)), 'none', tone((a + 1) / 30), 28);
+  for (let q = 0; q < 3; q++) { const a = len - 11 - q * 4.6; if (a < 6) break; b += P(`M${pt(a + 2.2, rr - 10)}L${pt(a - 1.6, rr)}L${pt(a + 2.2, rr + 10)}L${pt(a + .4, rr)}Z`, '#17241E').replace('/>', ' opacity=".85"/>'); }
+  b += `<circle r="238" fill="none" stroke="${C.BRASS}"/><circle r="210" fill="none" stroke="${C.BRASS}"/>`;
+  if (len > 8) b += P(star(rr * Math.sin(len * R), -rr * Math.cos(len * R), 23, len), C.PANEL, flat(m), 3.5) + P(star(rr * Math.sin(len * R), -rr * Math.cos(len * R), 9, len), flat(m));
+  g.innerHTML = b + P('M0 -206L-13 -244H13Z', C.GOLD, C.PANEL, 2.5);
+}
+let live = 0;
+/* Under 20 minutes the countdown and the arc move every second; otherwise every minute */
+function seconds() {
+  if (!live) return; const ms = live - now(); if (ms <= 0) { drawClock(); return; } if (ms >= 12e5) return;
+  const x = spanS(ms), h = $('hleft'); $('left').textContent = x; if (h) h.textContent = x; $('left').style.color = ms <= 6e5 ? '' : !['light', 'paper', 'gray'].includes(worn) ? flat(ms / 6e4) : ms > 9e5 ? (worn === 'light' ? '#7D5A00' : '#4E3800') : (worn === 'light' ? '#A34A10' : '#6E2C04'); drawArc(ms);
+}
 function drawClock() {
   if (dress()) { drawQ(); if (!$('cal').hidden) drawCal(); }
   const s = state(), { n, t, h } = s, A4 = show4.p !== 'en'; let b = '';
@@ -398,17 +426,12 @@ function drawClock() {
     b += P(chords(318, 24, 5), 'none', C.GREEN, 1.3) + P(chords(318, 24, 3), 'none', C.BRASS) + `<circle r="252" fill="${C.PANEL}"/>`;
     for (let i = 0; i < 24; i++) b += P(star(305 * Math.sin(i * 15 * R), -305 * Math.cos(i * 15 * R), 6), C.BRASS);
   }
-  /* The ring fills from the last prayer to the next: gold, orange for the last 30 minutes, red for the last 10 */
   const hot = s.soon ? C.GREEN : C.PANEL, edge = s.soon ? C.GOLD : C.BRASS;
-  b += `<circle r="252" fill="${C.PANEL}" stroke="${C.BRASS}" stroke-width="2"/>`;
-  {
-    const T = +n, from = s.ram && !s.early && s.cur < 4 && s.target === +t[4] ? +t[0] : s.early ? +times(addDays(n, -1))[5] : +t[s.cur], f = Math.max(.004, Math.min(1, (T - from) / (s.target - from))), e = f * 360 * R, mins = (s.target - T) / 6e4, heat = mins <= 10 ? '#CF5B43' : mins <= 30 ? '#DD9049' : C.GOLD;
-    b += `<circle r="226" fill="none" stroke="${C.SOFT}" stroke-width="16"/>` + P(arc(226, 0, f * 360), 'none', heat, 16) + `<circle r="235" fill="none" stroke="${C.BRASS}"/><circle r="217" fill="none" stroke="${C.BRASS}"/><circle r="204" fill="${hot}" stroke="${edge}" stroke-width="${s.soon ? 3 : 1}"/>`;
-    b += P(star(226 * Math.sin(e), -226 * Math.cos(e), 22, f * 360), C.PANEL, heat, 3) + P(star(226 * Math.sin(e), -226 * Math.cos(e), 9, f * 360), heat);
-  }
+  b += `<circle r="252" fill="${C.PANEL}" stroke="${C.BRASS}" stroke-width="2"/><circle r="224" fill="none" stroke="${s.hold ? C.GOLD : C.SOFT}" stroke-width="28"/><circle r="202" fill="${hot}" stroke="${edge}" stroke-width="${s.soon ? 3 : 1}"/><g id="steps"></g>`;
+  if (s.hold) for (let i = 0; i < 24; i++) b += P(star(224 * Math.sin(i * 15 * R), -224 * Math.cos(i * 15 * R), 8, i * 15), C.PANEL);
   b += worn === 'adha' ? kaaba(0, -124, 1.25) : s.ram || worn === 'fitr' ? `<path transform="translate(4 -122) rotate(-20) scale(1.5)" d="M6 -14A15 15 0 1 0 6 14A11.5 11.5 0 1 1 6 -14Z" fill="${s.soon ? C.GOLD : C.BRASS}"/>` : P(star(0, -122, 24), 'none', s.soon ? C.GOLD : C.BRASS, 1.5) + P(star(0, -122, 15, 22.5), 'none', s.soon ? C.GOLD : C.GREEN, 1.2) + P(star(0, -122, 6), s.soon ? C.GOLD : C.BRASS);
   $('dial').innerHTML = frame() + hang() + `<g transform="translate(372 405)">${b}</g><g transform="translate(728 214)"><path d="M0 9H128M176 9H304" stroke="${C.BRASS}"/>${P(star(152, 9, 8), C.BRASS) + P(star(134, 9, 4) + star(170, 9, 4), C.GREEN)}</g>`;
-  $('time').textContent = hm(n)[0]; $('lab').textContent = s.label; $('lab').className = A4 ? 'ar' : ''; $('lab').style.fontSize = A4 ? '25px' : '21px'; $('left').textContent = s.left; $('mid').className = 'abs' + (s.soon ? ' soon' : '');
+  $('time').textContent = hm(n)[0]; $('lab').textContent = s.label; $('lab').className = A4 ? 'ar' : ''; $('lab').style.fontSize = A4 ? '25px' : '21px'; $('left').textContent = s.left; live = s.target; $('mid').className = 'abs' + (s.soon ? ' soon' : '') + (s.hold ? ' hold' : ''); $('left').style.color = ''; if (!s.hold) drawArc(s.target - n); seconds();
   const long = MAR[h.m - 1].length > 7, up = upcoming(), ev = up.find(e => e.n === (s.ram ? 'Eid al-Fitr' : 'Ramadan')), today = up.find(e => e.i === 0 && e.n !== 'Ramadan');
   const third = on('third') ? lastThird() : null, fri = s.jum.length > 0;
   const suh = on('ramadan') && s.ram && !s.early && s.cur >= 4;
@@ -421,7 +444,7 @@ function drawClock() {
   const row = (name, x, cls, sub) => `<div class="row${cls}">${name}<div class="t">${hm(x)[0]} <span>${hm(x)[1]}</span>${sub ? `<small>${sub}</small>` : ''}</div></div>`;
   $('rows').innerHTML = t.map((x, i) => { const iq = iqamaAt(i, n, t), cls = i === s.hl ? ' next' : i === s.cur ? ' cur' : ''; if (i === 2 && fri) { const m = s.jum.find(y => y > n) || s.jum[s.jum.length - 1]; return row(pname(2, true), m, cls, 'Athan ' + hm(x)[0] + s.jum.filter(y => y > m).map((y, z) => (z ? ', ' : ' · then ') + hm(y)[0]).join('')); } return row(pname(i), x, cls, iq ? 'Iqama ' + hm(iq)[0] : ''); }).join('') + (tar ? row(pname(9), tar, '', '') : '');
   $('navm').hidden = !on('month'); $('nav').classList.toggle('four', on('month'));
-  $('hnow').innerHTML = `${hm(n).join(' ')} · ${s.left} <bdi${A4 ? ' class="ar" style="font-size:26px"' : ''}>${A4 ? (s.label.replace('متبقي ', '')) : s.label.replace(/ in$/, '').replace(/^/, 'to ')}</bdi>`;
+  $('hnow').innerHTML = `${hm(n).join(' ')} ${s.hold ? '' : '· '}<span id="hleft">${s.left}</span> <bdi${A4 ? ' class="ar" style="font-size:26px"' : ''}>${s.hold ? '' : A4 ? (s.label.replace('متبقي ', '')) : s.label.replace(/ in$/, '').replace(/^/, 'to ')}</bdi>`;
 
 }
 
@@ -792,7 +815,7 @@ let lastMin = '', fired = '', lastTry = 0;
 function tick() {
   const n = now(), key = n.toDateString() + n.getHours() + ':' + n.getMinutes();
   if (key !== lastMin) { const newDay = lastMin && !lastMin.startsWith(n.toDateString()); lastMin = key; drawClock(); if (newDay && !$('cal').hidden) { anchor = null; drawCal(); } if (n.getMinutes() % 10 === 0 && started) checkFiles(); }
-  dimNow(); if (!started) return; bells(n, times(n));
+  seconds(); dimNow(); if (!started) return; bells(n, times(n));
   times(n).forEach((t, i) => { const d = n - t; if (i !== 1 && d >= 0 && d < 9e4 && fired !== t.getTime() + '') { fired = t.getTime() + ''; athan(i); } });
   if (mode === 'idle' && A.paused && Date.now() - lastTry > 5000) { lastTry = Date.now(); idle(); }
 }
