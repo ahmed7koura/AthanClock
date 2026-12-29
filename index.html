@@ -394,10 +394,12 @@ const MARKS = [[0, 0], [10, 2], [15, 3], [20, 4], [60, 5], [150, 6], [300, 7], [
 const markAt = m => { if (m >= 720) return 11; let k = 0; while (m > MARKS[k + 1][0]) k++; const [a, x] = MARKS[k], [c, y] = MARKS[k + 1]; return x + (m - a) / (c - a) * (y - x); };
 const tone = mark => { const S = [[0, 200, 58, 46], [1.7, 210, 74, 50], [2.3, 224, 134, 56], [2.8, 226, 142, 58], [3.3, 232, 198, 76], [3.8, 226, 200, 82], [4.7, 112, 176, 108], [11, 78, 160, 116]]; let k = 0; while (k < S.length - 2 && mark > S[k + 1][0]) k++; const a = S[k], c = S[k + 1], u = Math.max(0, Math.min(1, (mark - a[0]) / (c[0] - a[0]))); return `rgb(${[1, 2, 3].map(q => Math.round(a[q] + (c[q] - a[q]) * u))})`; };
 const flat = m => m > 20 ? '#5FAE80' : m > 15 ? '#E8C84E' : m > 10 ? '#E08A3C' : '#D04A38';
+/* The yellow, orange and red stay tucked between 12 and 1 o'clock until 30 minutes are left, then open out to their full size by 20 minutes */
+const spread = m => { const u = Math.max(0, Math.min(1, (30 - m) / 10)); return .25 + .75 * u * u * (3 - 2 * u); };
 function drawArc(ms) {
-  const g = $('steps'); if (!g) return; const m = ms / 6e4, len = Math.max(.6, markAt(m) * 30), rr = 224; let b = '';
+  const g = $('steps'); if (!g) return; const m = ms / 6e4, len = Math.max(.6, markAt(m) * 30), rr = 224, k = spread(m); let b = '';
   const pt = (a, q) => (q * Math.sin(a * R)).toFixed(1) + ' ' + (-q * Math.cos(a * R)).toFixed(1);
-  for (let a = 0; a < len; a += 2) b += P(arc(rr, a, Math.min(len, a + 2.3)), 'none', tone((a + 1) / 30), 28);
+  for (let a = 0, d; a < len; a += d) { d = a < 150 * k ? Math.max(.5, 2 * k) : 3; b += P(arc(rr, a, Math.min(len, a + d + .3)), 'none', tone((a + d / 2) / 30 / k), 28); }
   for (let q = 0; q < 3; q++) { const a = len - 11 - q * 4.6; if (a < 6) break; b += P(`M${pt(a + 2.2, rr - 10)}L${pt(a - 1.6, rr)}L${pt(a + 2.2, rr + 10)}L${pt(a + .4, rr)}Z`, '#17241E').replace('/>', ' opacity=".85"/>'); }
   b += `<circle r="238" fill="none" stroke="${C.BRASS}"/><circle r="210" fill="none" stroke="${C.BRASS}"/>`;
   if (len > 8) b += P(star(rr * Math.sin(len * R), -rr * Math.cos(len * R), 23, len), C.PANEL, flat(m), 3.5) + P(star(rr * Math.sin(len * R), -rr * Math.cos(len * R), 9, len), flat(m));
@@ -406,8 +408,8 @@ function drawArc(ms) {
 let live = 0;
 /* Under 20 minutes the countdown and the arc move every second; otherwise every minute */
 function seconds() {
-  if (!live) return; const ms = live - now(); if (ms <= 0) { drawClock(); return; } if (ms >= 12e5) return;
-  const x = spanS(ms), h = $('hleft'); $('left').textContent = x; if (h) h.textContent = x; $('left').style.color = ms <= 6e5 ? '' : !['light', 'paper', 'gray'].includes(worn) ? flat(ms / 6e4) : ms > 9e5 ? (worn === 'light' ? '#7D5A00' : '#4E3800') : (worn === 'light' ? '#A34A10' : '#6E2C04'); drawArc(ms);
+  if (!live) return; const ms = live - now(); if (ms <= 0) { drawClock(); return; } if (ms < 18e5) drawArc(ms); if (ms >= 12e5) return;
+  const x = spanS(ms), h = $('hleft'); $('left').textContent = x; if (h) h.textContent = x; $('left').style.color = ms <= 6e5 ? '' : !['light', 'paper', 'gray'].includes(worn) ? flat(ms / 6e4) : ms > 9e5 ? (worn === 'light' ? '#7D5A00' : '#4E3800') : (worn === 'light' ? '#A34A10' : '#6E2C04'); 
 }
 function drawClock() {
   if (dress()) { drawQ(); if (!$('cal').hidden) drawCal(); }
