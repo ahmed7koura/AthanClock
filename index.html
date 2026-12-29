@@ -45,7 +45,7 @@ h1{margin:0;font-weight:600}
 .row .t{margin-left:auto;font-size:38px;font-weight:600;white-space:nowrap}.row .t span{font-size:17px}
 #nav{left:728px;top:694px;width:304px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}#nav .btn{padding:0;font-size:18px}
 #warn{left:172px;top:736px;width:400px;height:48px;border:0;background:var(--brass);color:#fff;font-size:18px;font-weight:600;z-index:2}
-#mid.soon{color:#fff;top:302px}#mid.soon #left{color:#E6D3A0;font-size:52px;line-height:1.1}
+#mid.soon{color:#fff}#mid.soon #left{color:#E6D3A0}
 #bseg button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:0}#bseg i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}#city::placeholder{color:var(--ink);opacity:.72}
 .row{height:var(--rh,70px)!important}.row .t{font-size:var(--rf,38px)!important;line-height:1.05;text-align:right}.row .t small{display:block;font-size:15px;font-weight:500;line-height:1.25;white-space:nowrap}
 #nav.four{grid-template-columns:repeat(4,1fr);gap:6px}#nav.four .btn{font-size:16px}
@@ -62,6 +62,8 @@ input[type=time]{height:46px;min-width:140px;border:1px solid var(--brass);borde
 #eid{left:728px;top:626px;width:304px;height:56px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700;color:var(--gold);border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:-5px;line-height:1}
 #hlist{width:100%;direction:rtl;font-family:Amiri,serif}#hlist .it{display:flex;align-items:center;gap:22px;border-top:1px solid var(--hair);padding:7px 10px;text-align:right;font-weight:700}#hlist .it:first-child{border-top:0}#hlist .it>span{flex:1;line-height:1.5}#hlist .it i{font-style:normal;font:600 24px 'El Messiri',Georgia,serif;color:var(--brass);direction:ltr;white-space:nowrap}#hlist .mid{text-align:center;padding:18px 10px}#hlist .mid>span{text-wrap:balance;line-height:1.7}#hlist .sn{color:var(--brass)}
 #hlist .tri{flex:1;display:flex;justify-content:space-between;gap:14px}#hlist .tri div{display:flex;align-items:center;gap:12px}
+#clock #mid{left:162px;width:420px}
+#clock #mid{top:312px}#clock #time{font-size:158px;letter-spacing:-4px}#clock #lab.ar{font-size:29px!important}#clock #left{font-size:42px}#clock #mid.soon #left{font-size:50px;line-height:1.1}
 /* calendar */
 #grid{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:6px}
 .day{position:relative;border:1px solid var(--hair);background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
@@ -179,7 +181,6 @@ input[type=time]{height:46px;min-width:140px;border:1px solid var(--brass);borde
     <h2 style="margin-top:14px">Background</h2>
     <div class="seg" id="bseg"></div>
     <div id="bnote" style="font-size:16px;line-height:22px;min-height:22px;margin-top:4px"></div>
-    <div class="ln" style="margin-top:4px"><b style="flex:1">Backup</b><button class="lk" id="bsave">Save settings</button><button class="lk" id="bload">Restore</button></div>
   </div>
   <div class="col gen" style="left:558px">
     <h2>Location</h2>
@@ -195,7 +196,6 @@ input[type=time]{height:46px;min-width:140px;border:1px solid var(--brass);borde
   <div id="panel" hidden><svg class="art" data-art="cal" width="1080" height="810" viewBox="0 0 1080 810" aria-hidden="true"></svg>
     <div class="abs" style="left:44px;right:44px;top:42px;height:74px;display:flex;align-items:center"><h1 id="ptitle" style="font-size:36px;flex:1"></h1><button class="btn" id="pdone">Done</button></div>
     <div id="pbody"></div></div>
-  <input type="file" id="bfile" accept=".json,application/json" hidden>
   <input type="file" id="pick" accept="audio/*,.mp3,.m4a,.wav" hidden>
 </section>
 
@@ -368,11 +368,11 @@ function baseState() {
   const h = hij(n), ram = h.m === 9;
   const A4 = show4.p !== 'en'; let label = A4 ? 'متبقي على ' + NAR[nxt] : NAMES[nxt] + ' in', target = nt;
   if (ram && cur >= 0 && cur < 4) { label = A4 ? 'متبقي على الإفطار' : 'Iftar in'; target = t[4]; } else if (ram && nxt === 0) label = A4 ? 'متبقي على نهاية السحور' : 'Suhoor ends in';
-  return { n, t, cur: cur < 0 ? 5 : cur, early: cur < 0, nxt, h, ram, label, left: span(target - T), soon: target - T <= SOON_MINUTES * 6e4 };
+  return { n, t, cur: cur < 0 ? 5 : cur, early: cur < 0, nxt, h, ram, label, left: span(target - T), soon: target - T <= SOON_MINUTES * 6e4, target: +target };
 }
 function state() {
   const s = baseState(), { n, t } = s, T = +n, A4 = show4.p !== 'en'; s.hl = s.nxt; s.jum = jumuah(n);
-  const set = (ar, en, x) => { s.label = A4 ? 'متبقي على ' + ar : en + ' in'; s.left = span(x - T); s.soon = x - T <= SOON_MINUTES * 6e4; };
+  const set = (ar, en, x) => { s.label = A4 ? 'متبقي على ' + ar : en + ' in'; s.left = span(x - T); s.target = +x; s.soon = x - T <= SOON_MINUTES * 6e4; };
   const j = s.jum.find(x => x > T), iq = s.early ? null : iqamaAt(s.cur, n, t);
   if (iq && iq > T) { set('الإقامة', 'Iqama', iq); s.soon = true; s.hl = s.cur; }
   else if (j && T >= t[1]) { set('الجمعة', 'Jumu’ah', j); s.hl = 2; }
@@ -398,15 +398,14 @@ function drawClock() {
     b += P(chords(318, 24, 5), 'none', C.GREEN, 1.3) + P(chords(318, 24, 3), 'none', C.BRASS) + `<circle r="252" fill="${C.PANEL}"/>`;
     for (let i = 0; i < 24; i++) b += P(star(305 * Math.sin(i * 15 * R), -305 * Math.cos(i * 15 * R), 6), C.BRASS);
   }
-  b += `<circle r="252" fill="none" stroke="${C.BRASS}" stroke-width="2"/><circle r="222" fill="none" stroke="${C.LINE}"/>`;
-  b += P(arc(237, ang(t[0]), ang(t[4])), 'none', C.SOFT, 22);
-  const fasting = s.ram && !s.early && s.cur < 4; let a0 = ang(fasting ? t[0] : t[s.cur]), a1 = ang(n); if (a1 < a0) a1 += 360;
-  if (a1 > a0) b += P(arc(237, a0, a1), 'none', C.ARC, 22);
-  let k = ''; for (let i = 0; i < 96; i++) { const a = i * 3.75 * R, r2 = i % 4 ? 228 : 234; k += `M${222 * Math.sin(a)} ${-222 * Math.cos(a)}L${r2 * Math.sin(a)} ${-r2 * Math.cos(a)}`; }
-  b += P(k, 'none', C.TICK);
-  t.forEach((x, i) => { const a = ang(x), hit = i === s.hl; b += P(star(237 * Math.sin(a * R), -237 * Math.cos(a * R), 14, a), hit ? C.GREEN : C.PANEL, hit ? C.GREEN : C.BRASS, 2) + `<text transform="rotate(${a}) translate(0 -${A4 ? 198 : 200})" text-anchor="middle" font-size="${A4 ? 23 : 17}" font-weight="${A4 ? 700 : 600}" ${A4 ? 'font-family="Amiri,serif" ' : ''}fill="${C.INK}">${i === 2 && s.jum.length ? (A4 ? 'الجمعة' : 'Jumu’ah') : A4 ? NAR[i] : NAMES[i]}</text>`; });
-  const a = ang(n) * R; b += `<circle cx="${237 * Math.sin(a)}" cy="${-237 * Math.cos(a)}" r="13" fill="${C.BRASS}" stroke="${C.PANEL}" stroke-width="3"/>`;
-  b += `<circle r="184" fill="none" stroke="${C.LINE}"/><circle r="179" fill="${s.soon ? C.GREEN : 'none'}" stroke="${s.soon ? C.GOLD : C.BRASS}" stroke-width="${s.soon ? 4 : 1}"/>`;
+  /* The ring fills from the last prayer to the next: gold, orange for the last 30 minutes, red for the last 10 */
+  const hot = s.soon ? C.GREEN : C.PANEL, edge = s.soon ? C.GOLD : C.BRASS;
+  b += `<circle r="252" fill="${C.PANEL}" stroke="${C.BRASS}" stroke-width="2"/>`;
+  {
+    const T = +n, from = s.ram && !s.early && s.cur < 4 && s.target === +t[4] ? +t[0] : s.early ? +times(addDays(n, -1))[5] : +t[s.cur], f = Math.max(.004, Math.min(1, (T - from) / (s.target - from))), e = f * 360 * R, mins = (s.target - T) / 6e4, heat = mins <= 10 ? '#CF5B43' : mins <= 30 ? '#DD9049' : C.GOLD;
+    b += `<circle r="226" fill="none" stroke="${C.SOFT}" stroke-width="16"/>` + P(arc(226, 0, f * 360), 'none', heat, 16) + `<circle r="235" fill="none" stroke="${C.BRASS}"/><circle r="217" fill="none" stroke="${C.BRASS}"/><circle r="204" fill="${hot}" stroke="${edge}" stroke-width="${s.soon ? 3 : 1}"/>`;
+    b += P(star(226 * Math.sin(e), -226 * Math.cos(e), 22, f * 360), C.PANEL, heat, 3) + P(star(226 * Math.sin(e), -226 * Math.cos(e), 9, f * 360), heat);
+  }
   b += worn === 'adha' ? kaaba(0, -124, 1.25) : s.ram || worn === 'fitr' ? `<path transform="translate(4 -122) rotate(-20) scale(1.5)" d="M6 -14A15 15 0 1 0 6 14A11.5 11.5 0 1 1 6 -14Z" fill="${s.soon ? C.GOLD : C.BRASS}"/>` : P(star(0, -122, 24), 'none', s.soon ? C.GOLD : C.BRASS, 1.5) + P(star(0, -122, 15, 22.5), 'none', s.soon ? C.GOLD : C.GREEN, 1.2) + P(star(0, -122, 6), s.soon ? C.GOLD : C.BRASS);
   $('dial').innerHTML = frame() + hang() + `<g transform="translate(372 405)">${b}</g><g transform="translate(728 214)"><path d="M0 9H128M176 9H304" stroke="${C.BRASS}"/>${P(star(152, 9, 8), C.BRASS) + P(star(134, 9, 4) + star(170, 9, 4), C.GREEN)}</g>`;
   $('time').textContent = hm(n)[0]; $('lab').textContent = s.label; $('lab').className = A4 ? 'ar' : ''; $('lab').style.fontSize = A4 ? '25px' : '21px'; $('left').textContent = s.left; $('mid').className = 'abs' + (s.soon ? ' soon' : '');
@@ -753,23 +752,6 @@ function bells(n, t) {
   if (on('done') && mode !== 'athan' && !$('clock').hidden) { const j = jumuah(n); FIVE.forEach(i => { if (i === 2 && j.length) j.forEach(x => { if (due(+x + 45 * 6e4, 'd')) done(2, true); }); else if (due(+iqamaRaw(i, n, t) + F.wait * 6e4, 'd')) done(i); }); }
   if (on('remind')) { const j = jumuah(n), a = show4.p !== 'en'; FIVE.filter(i => !(i === 2 && j.length)).map(i => [t[i], NAR[i], NAMES[i]]).concat(j.map(x => [x, 'الجمعة', 'Jumu’ah'])).forEach(x => { if (due(x[0] - F.remind * 6e4, 'r') && mode !== 'athan') { toast((a ? `<span class="ar">${x[1]}</span>` : x[2]) + `<span>in ${F.remind} min</span>`); chime(); } }); }
 }
-
-/* Backup and restore of settings. Audio files are not included. */
-$('bsave').onclick = async () => {
-  const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('athan.') && !k.startsWith('athan.text')) o[k.slice(6)] = JSON.parse(localStorage.getItem(k)); } } catch (e) {}
-  const f = new File([JSON.stringify({ app: 'athan-clock', version: 1, settings: o }, null, 1)], 'athan-clock-settings.json', { type: 'application/json' });
-  try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); $('bnote').textContent = 'Settings saved'; return; } } catch (e) { if (e.name === 'AbortError') return; }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); $('bnote').textContent = 'Settings saved to Downloads';
-};
-$('bload').onclick = () => { $('bfile').value = ''; $('bfile').click(); };
-$('bfile').onchange = async () => {
-  const f = $('bfile').files[0]; if (!f) return;
-  try {
-    const t = await f.text(), j = JSON.parse(t); if (j.app !== 'athan-clock' || typeof j.settings !== 'object' || /[<>]/.test(t)) throw 0;
-    const S = j.settings, ok = { loc: v => v && isFinite(v.lat) && isFinite(v.lng), tune: v => Array.isArray(v) && v.length === 6 && v.every(isFinite), features: v => v && typeof v.on === 'object', adj: isFinite, theme: v => typeof v === 'string', 'names.p': v => /^(ar|en|both)$/.test(v), 'names.s': v => /^(ar|en|both)$/.test(v), surah: isFinite, reciter: isFinite, 'at.kahf': v => !v || isFinite(v.pos), 'at.baqarah': v => !v || isFinite(v.pos) };
-    let n = 0; for (const k in S) if (ok[k] && ok[k](S[k])) { store.set(k, S[k]); n++; } if (!n) throw 0; location.reload();
-  } catch (e) { $('bnote').textContent = 'That is not an Athan Clock settings file'; }
-};
 
 /* Settings screen */
 function drawSet() {
