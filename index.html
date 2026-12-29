@@ -68,7 +68,7 @@ input[type=time]{height:46px;min-width:140px;border:1px solid var(--brass);borde
 #fc .h{color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}#fc .h small{font-size:28px;font-weight:600;line-height:1.2;color:#F6EBCB}#fc .h i{font-style:normal;letter-spacing:0;margin-left:-.15em}#fc .h em{font-style:normal;letter-spacing:-.045em}#fc .p>div:nth-child(2){letter-spacing:-.02em}
 #fc .c{text-align:center;align-items:center}
 #fc .cd{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.05;font-size:34px;font-variant-numeric:tabular-nums}
-#fc .three{font-size:27px;line-height:1.08}#fc .three .ar{font-size:32px;line-height:1.15;color:var(--gold)}#fc .three .e{font-size:28px;color:var(--gold)}
+#fc .three{font-size:27px;line-height:1.08}#fc .three .ar{font-size:32px;line-height:1.15;color:var(--brass)}#fc .three .e{font-size:28px;color:var(--brass)}
 /* the prayer that was just called: letters turn gold twice every 5 seconds */
 @keyframes called{0%,18%,36%,100%{color:#fff;text-shadow:none}9%,27%{color:#FFD978;text-shadow:0 0 26px rgba(255,214,120,.75)}}
 #fc .h.flash,#fc .h.flash small{animation:called 5s ease-in-out infinite;animation-delay:inherit}
@@ -123,7 +123,7 @@ input[type=time]{height:46px;min-width:140px;border:1px solid var(--brass);borde
   <div class="col gen" style="left:558px">
     <h2>Names</h2>
     <div class="ln"><b>Prayers</b><div class="seg" id="pseg"></div></div>
-    <h2 style="margin-top:44px">Background</h2>
+    <h2 style="margin-top:44px">Face</h2>
     <div class="seg" id="bseg"></div>
     <div id="bnote"></div>
     <h2 style="margin-top:12px">Outside weather</h2>
@@ -205,9 +205,7 @@ const FILES = { athan: 'athan', fajr: 'athan-fajr', baqarah: 'al-baqarah' };
 
 const $ = id => document.getElementById(id);
 const THEMES = {
-  light: ['#ECEFEB', '#F8F9F7', '#1E2B28', '#9AA79F', '#C3CCC4', '#765A28', '#C8B27C', '#2F4A43', '#DDE3DD', '#AEBDB3', '#6F7E76', '#CFC4AC', '#E4DCC8', '#8A3324', '#2F4A43'],
-  paper: ['#C9C8C0', '#D4D3CB', '#1D2422', '#8B8D85', '#A9AAA2', '#5A4119', '#C2AA70', '#2B443D', '#B7BBB1', '#96A299', '#5F6A63', '#B5A685', '#BDB08F', '#7A2417', '#2B443D'],
-  gray: ['#A9A9A2', '#B5B5AE', '#161C1A', '#70736C', '#8C8E87', '#432F0E', '#C9B27A', '#263D36', '#989D94', '#7C8980', '#4C554F', '#9C8F70', '#A39676', '#66190E', '#263D36'],
+  paper: ['#C9C8C0', '#D4D3CB', '#000000', '#8B8D85', '#A9AAA2', '#5A4119', '#C2AA70', '#2B443D', '#B7BBB1', '#96A299', '#5F6A63', '#B5A685', '#BDB08F', '#7A2417', '#2B443D'],
   dark: ['#3A3C3A', '#434543', '#E4E2D8', '#6E726D', '#575B57', '#CDB67E', '#CDB67E', '#4F7466', '#4C514D', '#66756C', '#8D968F', '#6B6148', '#6B6148', '#F0A595', '#2A3F39'],
   ramadan: ['#20283A', '#293348', '#ECE6D6', '#5F6B84', '#465168', '#DDB968', '#DDB968', '#2B777E', '#36425A', '#4E6B86', '#8B96AB', '#7A5F2C', '#7A5F2C', '#F0A595', '#1A2130'],
   fitr: ['#17382F', '#1F463B', '#F1EBDB', '#5C8375', '#3B6456', '#E3C277', '#E3C277', '#9C4657', '#2C5649', '#4F8371', '#8FB3A5', '#6E5C2C', '#6E5C2C', '#F0A595', '#122C25'],
@@ -315,8 +313,8 @@ async function getWx(force) {
   if (unit === 'off' || (!force && Date.now() - wxTry < 15 * 6e4)) return; wxTry = Date.now(); const { lat, lng } = loc;
   try { const c = (await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(2)}&longitude=${lng.toFixed(2)}&current=temperature_2m,weather_code,is_day,wind_speed_10m`)).json()).current; if (!isFinite(c.temperature_2m)) return; wx = { t: c.temperature_2m, w: c.wind_speed_10m, c: c.weather_code, d: c.is_day, at: Date.now(), lat, lng }; store.set('wx', wx); drawClock(); } catch (e) { wxTry = Date.now() - 12 * 6e4; }
 }
-/* Background: light, paper, gray, dark, or auto (paper by day, dark from Maghrib to sunrise) */
-let theme = store.get('theme', 'dark'), worn = '';
+/* Face: dark, paper, or auto (paper by day, dark from Maghrib to sunrise) */
+let theme = store.get('theme', 'dark'), worn = ''; if (theme === 'light' || theme === 'gray') theme = 'paper';
 function dress() {
   let t = festival() || theme; if (t === 'auto') { const n = now(), x = times(n); t = n >= x[1] && n < x[4] ? 'paper' : 'dark'; } if (!THEMES[t]) t = 'dark'; if (t === worn) return false; worn = t;
   KEYS.forEach((k, i) => { C[k] = THEMES[t][i]; document.documentElement.style.setProperty('--' + k.toLowerCase(), C[k]); });
@@ -614,7 +612,7 @@ function drawSet() {
   $('calc').innerHTML = t.map((x, i) => `<div class="ln"><span class="nm${a ? ' ar' : ''}" style="font-size:${a ? 25 : 20}px;font-weight:${a ? 700 : 600};text-align:left">${a ? NAR[i] : NAMES[i]}</span><span class="tm">${hm(x)[0]} <small style="font-size:15px">${hm(x)[1]}</small></span><button class="sq" data-i="${i}" data-d="-1" aria-label="${NAMES[i]} one minute earlier">−</button><span class="ad">${TUNE[i] ? (TUNE[i] > 0 ? '+' : '−') + Math.abs(TUNE[i]) + ' min' : '0 min'}</span><button class="sq" data-i="${i}" data-d="1" aria-label="${NAMES[i]} one minute later">+</button></div>`).join('');
   for (const [id, k] of [['pseg', 'p']]) $(id).innerHTML = [['ar', 'Arabic'], ['en', 'English'], ['both', 'Both']].map(o => `<button type="button" data-v="${o[0]}" aria-pressed="${show4[k] === o[0]}">${o[1]}</button>`).join('');
 }
-const BG = [['light', 'Light', '#ECEFEB'], ['paper', 'Paper', '#C9C8C0'], ['gray', 'Gray', '#A9A9A2'], ['dark', 'Dark', '#3A3C3A'], ['auto', 'Auto', 'linear-gradient(90deg,#C9C8C0 50%,#3A3C3A 50%)']];
+const BG = [['dark', 'Dark', '#3A3C3A'], ['paper', 'Paper', '#C9C8C0'], ['auto', 'Auto', 'linear-gradient(90deg,#C9C8C0 50%,#3A3C3A 50%)']];
 $('bseg').onclick = e => { const b = e.target.closest('button'); if (b) { theme = b.dataset.v; store.set('theme', theme); redraw(); } };
 $('wseg').onclick = e => { const b = e.target.closest('button'); if (b) { unit = b.dataset.v; store.set('unit', unit); redraw(); getWx(true); } };
 const recalc = () => { rung.clear(); const n = now(); times(n).forEach((x, i) => { if (n - x >= 0 && n - x < 9e4) fired = x.getTime() + ''; }); redraw(); };   // a new method never sets off an athan by itself
