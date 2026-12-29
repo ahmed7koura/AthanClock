@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="Athan Clock">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#3A3C3A">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" href="apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=El+Messiri:wght@400;500;600;700&display=swap">
 <style>
@@ -23,6 +23,9 @@ body.green{background:var(--field)}
 [hidden]{display:none!important}
 .art{position:absolute;left:0;top:0;pointer-events:none}
 .ar{font-family:Amiri,serif;direction:rtl}
+/* Safari trims letters that hang outside their box (Arabic tails and marks). This gives them room without moving anything. */
+.ar:not(.abs):not(button),#hlist span,#hlist i,#fc em,#fc i,#fc small,#fc .ex>span,#list b,#list span{box-sizing:content-box;padding:.3em .35em;margin:-.3em -.35em}
+#fc .now>span{padding:.05em .06em;margin:-.05em -.06em}#fc .ex .ar{padding-top:.8em;margin-top:-.8em}#fc .ex>span{padding-top:1em;margin-top:-1em}
 .abs{position:absolute}
 button{font-family:inherit;color:inherit;margin:0;border-radius:0;-webkit-appearance:none;appearance:none;touch-action:manipulation;cursor:pointer}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -58,10 +61,10 @@ input[type=time]{height:46px;min-width:140px;border:1px solid var(--brass);borde
 .bl{animation:blink 1s linear infinite}
 /* the large faces: circle, band and list */
 #fc{inset:0;pointer-events:none;line-height:1;white-space:nowrap;font-weight:600}#fc>div,#fc>svg{position:absolute}
-#fc .ar{line-height:1.3;font-weight:700}#fc .tight{line-height:1.12!important}#fc .now{font-weight:700;letter-spacing:-.032em}#fc .hj{color:var(--brass)}#fc .ex{font-size:28px;line-height:36px;color:var(--brass)}#fc .ex .ar{font-size:36px;line-height:36px;margin-right:14px;color:var(--gold)}
+#fc .ar{line-height:1.3;font-weight:700}#fc .tight{line-height:1.12!important}#fc .now{font-weight:700;letter-spacing:-.032em}#fc .hj{color:var(--brass)}#fc .ex{font-size:28px;line-height:36px;color:var(--brass)}#fc .ex .ar{font-size:36px;line-height:36px;margin-right:calc(14px - .35em);color:var(--gold)}
 #fc .w{display:flex;align-items:center;gap:14px;font-size:68px}
 #fc .band{left:36px;box-sizing:border-box;background:var(--green);border:3px solid var(--gold);box-shadow:0 8px 26px rgba(0,0,0,.4)}
-#fc .h{color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}#fc .h small{font-size:28px;font-weight:600;line-height:1.2;color:#F6EBCB}#fc .h i{font-style:normal;letter-spacing:0;margin-left:.2em}#fc .h em{font-style:normal;letter-spacing:-.02em}
+#fc .h{color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}#fc .h small{font-size:28px;font-weight:600;line-height:1.2;color:#F6EBCB}#fc .h i{font-style:normal;letter-spacing:0;margin-left:-.15em}#fc .h em{font-style:normal;letter-spacing:-.02em}
 #fc .c{text-align:center;align-items:center}
 #fc .cd{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.05;font-size:34px;font-variant-numeric:tabular-nums}
 #fc .three{font-size:27px;line-height:1.08}#fc .three .ar{font-size:32px;line-height:1.15;color:var(--gold)}#fc .three .e{font-size:28px;color:var(--gold)}
@@ -120,7 +123,7 @@ input[type=time]{height:46px;min-width:140px;border:1px solid var(--brass);borde
 <section class="screen" id="quran" hidden>
   <svg class="art" data-art="cal" width="1080" height="810" viewBox="0 0 1080 810" aria-hidden="true"></svg>
   <div class="abs" style="left:44px;right:44px;top:42px;height:74px;display:flex;align-items:center;gap:12px">
-    <h1 style="font-size:36px">Qur’an</h1><div class="ar" style="font-size:36px;font-weight:700;color:var(--brass);margin-left:12px">القرآن الكريم</div>
+    <h1 style="font-size:36px">Qur’an</h1><div class="ar" style="font-size:36px;font-weight:700;color:var(--brass);margin-left:calc(12px - .35em)">القرآن الكريم</div>
     <button class="btn" data-go="set" style="margin-left:auto">Settings</button><button class="btn" data-go="clock">Back to clock</button>
   </div>
   <div class="abs" id="list"></div>
@@ -163,7 +166,7 @@ input[type=time]{height:46px;min-width:140px;border:1px solid var(--brass);borde
     <h2 style="margin-bottom:0">Calculation</h2>
     <div id="method" style="font-size:18px;line-height:1.4;margin-bottom:6px"></div>
     <div id="calc"></div>
-    <div class="ln" style="margin-top:22px;height:60px"><b>Speakers</b><span class="st" id="spk" style="padding-left:14px">This iPad</span><button class="btn" id="nava" style="height:46px">AirPlay</button></div>
+    <div class="ln" style="margin-top:22px;height:60px"><b>Speakers</b><span class="st" id="spk" style="padding-left:14px">Choose where the sound plays</span><button class="btn" id="nava" style="height:46px">AirPlay</button></div>
   </div>
   <div class="col feat" id="fl" style="left:44px" hidden></div><div class="col feat" id="fr" style="left:558px" hidden></div>
   <div id="panel" hidden><svg class="art" data-art="cal" width="1080" height="810" viewBox="0 0 1080 810" aria-hidden="true"></svg>
@@ -440,16 +443,16 @@ function drawFace(s, extra, tar, fri) {
   const cd = (x, y) => at(x - 85, y - 60, 170, 'cd' + (s.hold ? ' three' : ''), '', `<div>${s.hold ? (ar ? `<div class="ar">${nxName[0]}</div>` : `<div class="e">${nxName[1]}</div>`) : ''}<div class="fleft">${lines(s.left)}</div></div>`, 120);
   const cells = t.map((x, k) => k === 2 && fri ? [k, next || s.jum[s.jum.length - 1], 'Athan ' + hm(x)[0]] : [k, k === 0 && (s.nx === 0 && !s.early) && tgt ? tgt : x, '']); if (tar) cells.push([9, tar, '']);
   const low = $('clock').classList.contains('fri'); let o = '', orn = bunting();
-    o += (extra || festival() ? time(40, 44, 560, 250) : time(38, 40, 650, 294)) + at(48, 284, 650, 'ex', 'font-size:30px', fitted(extra)) + at(610, 54, 426, '', 'font-size:56px;text-align:right', day) + at(610, 116, 426, '', 'font-size:56px;text-align:right', md) + at(610, 178, 426, 'hj', 'font-size:48px;text-align:right', hj) + wv(610, 246, 426);
+    o += (extra || festival() ? time(40, 44, 560, 250) : time(38, 40, 618, 294)) + at(48, 284, 650, 'ex', 'font-size:30px', fitted(extra)) + at(610, 54, 426, '', 'font-size:56px;text-align:right', day) + at(610, 116, 426, '', 'font-size:56px;text-align:right', md) + at(610, 178, 426, 'hj', 'font-size:48px;text-align:right', hj) + wv(610, 246, 426);
     const fl = s.hold ? ' flash' : '', dl = s.hold ? `animation-delay:-${Date.now() % 5000}ms` : '';
-    o += at(36, 344, 1008, 'band', '', '', 224) + at(62, 350, 290, 'h' + fl, dl, `<div data-fit style="display:inline-block">${nm(i, 122, ar ? 92 : 70)}</div>`, 212) + at(322, 350, 456, 'h c' + fl, dl, big(166, 40) + (sub ? `<small style="margin-top:-6px">${sub}</small>` : ''), 212) + ring(912, 456, .415) + cd(912, 456);
+    o += at(36, 344, 1008, 'band', '', '', 224) + at(62, 350, 290, 'h' + fl, dl, `<div data-fit style="display:inline-block">${nm(i, 122, ar ? 92 : 70)}</div>`, 212) + at(322, 350, 456, 'h c' + fl, dl, big(166, 40) + (sub ? `<small style="margin-top:calc(-6px - .3em)">${sub}</small>` : ''), 212) + ring(912, 456, .415) + cd(912, 456);
     const r = cells.filter(c => c[0] !== i), W = 820 / r.length, six = r.length > 5, a = low ? 39 : six ? 42 : 52, z0 = low ? (six ? 46 : 52) : six ? 52 : 64;
     r.forEach(([k, x, z], j) => { o += at(130 + j * W, 588, W + 1, 'p', 'border-width:0 ' + (j < r.length - 1 ? 1 : 0) + 'px 0 0', `<div style="text-align:center"><span data-fitw="${W - 12}" style="display:inline-block">${nm(k, a, a * .74)}</span></div><div style="margin-top:${six ? 8 : 0}px;font-size:${z ? z0 - 4 : z0}px">${hm(x)[0]}</div>${z ? `<small>${z}</small>` : ''}`, low ? 128 : 184); });
     orn += charm(650, 24, 52, .82);
   $('dial').innerHTML = frame() + orn; $('fc').innerHTML = o; fitText(); drawArc(s.target - n); seconds();
 }
 /* Long names and dates shrink to the room they have */
-function fitText() { document.querySelectorAll('#fc [data-fit]').forEach(e => { e.style.zoom = 1; const w = parseFloat(e.parentElement.style.width), q = e.offsetWidth; if (q > w) e.style.zoom = w / q; }); document.querySelectorAll('#fc [data-fitw]').forEach(e => { e.style.zoom = 1; const w = +e.dataset.fitw, q = e.offsetWidth; if (q > w) e.style.zoom = w / q; }); }
+function fitText() { document.querySelectorAll('#fc [data-fit]').forEach(e => { e.style.zoom = 1; const w = parseFloat(e.parentElement.style.width), c = getComputedStyle(e), q = e.offsetWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight); if (q > w) e.style.zoom = w / q; }); document.querySelectorAll('#fc [data-fitw]').forEach(e => { e.style.zoom = 1; const w = +e.dataset.fitw, q = e.offsetWidth; if (q > w) e.style.zoom = w / q; }); }
 
 /* Sound. One audio element does everything: iPad Safari keeps an element allowed once it has been tapped on.
    Between recitations it loops silence, so the athan can start by itself and AirPlay stays connected. */
@@ -600,7 +603,9 @@ const jump = d => { if (mode !== 'quran' || !isFinite(A.duration)) return; const
 $('back').onclick = () => jump(-30); $('fwd').onclick = () => jump(30);
 const air = () => { if (A.webkitShowPlaybackTargetPicker) A.webkitShowPlaybackTargetPicker(); else { $('spk').textContent = msg = 'Only on Apple devices'; drawQ(); } };
 $('air').onclick = air; $('nava').onclick = air;
-A.addEventListener('webkitcurrentplaybacktargetiswirelesschanged', () => { const on = A.webkitCurrentPlaybackTargetIsWireless; for (const b of ['air', 'nava']) $(b).textContent = on ? 'AirPlay ✓' : 'AirPlay'; $('spk').textContent = on ? 'Playing on AirPlay' : 'This iPad'; });
+/* The iPad does not always report the chosen speaker to a web page, so this only confirms AirPlay when it does. */
+function drawAir() { const on = !!A.webkitCurrentPlaybackTargetIsWireless || !!(A.remote && A.remote.state === 'connected'); for (const b of ['air', 'nava']) $(b).textContent = on ? 'AirPlay ✓' : 'AirPlay'; $('spk').textContent = on ? 'Playing on AirPlay' : 'Choose where the sound plays'; }
+A.addEventListener('webkitcurrentplaybacktargetiswirelesschanged', drawAir); if (A.remote && A.remote.addEventListener) for (const e of ['connect', 'connecting', 'disconnect']) A.remote.addEventListener(e, drawAir);
 let seeking = false; const seekBar = $('seek'), bar = f => { seekBar.value = f * 1000; seekBar.style.setProperty('--p', f * 100 + '%'); };
 seekBar.oninput = () => { seeking = true; seekBar.style.setProperty('--p', seekBar.value / 10 + '%'); };
 seekBar.onchange = () => { seeking = false; const p = parts(); if (mode !== 'quran' || !p.length) return; let f = seekBar.value / 1000 * p.reduce((a, x) => a + x.size, 0), i = 0; while (i < p.length - 1 && f > p[i].size) f -= p[i++].size; f = Math.min(.999, f / p[i].size); if (i === Q.part && isFinite(A.duration)) A.currentTime = f * A.duration; else { Q.part = i; Q.pos = 0; playQ(f); } };
@@ -608,7 +613,7 @@ let saved = 0;
 A.ontimeupdate = () => { if (mode !== 'quran' || !isFinite(A.duration) || !A.duration) return; if (Date.now() - saved > 5000) { saved = Date.now(); mark(); } if (seeking || $('quran').hidden) return; bar(whole(A.currentTime / A.duration)); };
 
 /* Screens, start, and the once-a-second check */
-function show(id) { if (id === 'clock' && !started) { begin(); idle(); } panel = ''; $('panel').hidden = true; for (const s of ['clock', 'quran', 'set']) $(s).hidden = s !== id; if (id === 'clock') fitText(); if (id === 'quran') drawQ(); if (id === 'set') { $('fmsg').textContent = $('lmsg').textContent = ''; $('hits').hidden = true; drawFiles(); drawSet(); } }
+function show(id) { if (id === 'clock' && !started) { begin(); idle(); } panel = ''; $('panel').hidden = true; for (const s of ['clock', 'quran', 'set']) $(s).hidden = s !== id; if (id === 'clock') fitText(); if (id === 'quran') drawQ(); if (id === 'set' || id === 'quran') drawAir(); if (id === 'set') { $('fmsg').textContent = $('lmsg').textContent = ''; $('hits').hidden = true; drawFiles(); drawSet(); } }
 document.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => show(b.dataset.go); });
 function fit() { const w = innerWidth, h = innerHeight, k = Math.min(w / 1080, h / 810); $('stage').style.transform = `scale(${k}) translate(-50%,-50%)`; document.body.className = !$('athan').hidden || !$('start').hidden ? 'green' : ''; }
 addEventListener('resize', fit); fit();
@@ -626,7 +631,7 @@ function drawFeats() { FEATS.forEach((l, c) => { $(c ? 'fr' : 'fl').innerHTML = 
 let tab = 'gen', panel = '';
 function drawTab() { [...$('tabs').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.v === tab)); document.querySelectorAll('.gen').forEach(e => { e.hidden = tab !== 'gen'; }); document.querySelectorAll('.feat').forEach(e => { e.hidden = tab !== 'feat'; }); drawFeats(); }
 $('tabs').onclick = e => { const b = e.target.closest('button'); if (b) { tab = b.dataset.v; drawTab(); } };
-for (const id of ['fl', 'fr', 'chm']) $(id).onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.p) return openPanel(b.dataset.p); if (b.dataset.h) { adj = Math.max(-2, Math.min(2, adj + +b.dataset.h)); store.set('adj', adj); drawClock(); return drawFeats(); } const k = b.dataset.f; F.on[k] = !on(k); saveF(); drawClock(); drawFeats(); if (on(k) && k === 'jumuah') openPanel(k); };
+for (const id of ['fl', 'fr', 'chm']) $(id).onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.p) return openPanel(b.dataset.p); if (b.dataset.h) { adj = Math.max(-2, Math.min(2, adj + +b.dataset.h)); store.set('adj', adj); drawClock(); return drawFeats(); } const k = b.dataset.f; F.on[k] = !on(k); saveF(); if (k === 'remind' && !on(k)) { $('toast').hidden = true; if (mode === 'alert') { ++token; mode = 'none'; A.pause(); carryOn(); } } drawClock(); drawFeats(); if (on(k) && k === 'jumuah') openPanel(k); };
 $('pdone').onclick = () => { panel = ''; $('panel').hidden = true; drawFeats(); drawClock(); };
 const pl = i => show4.p !== 'en' ? `<b class="ar">${NAR[i]}</b>` : `<b>${NAMES[i]}</b>`;
 const step = (k, i, v) => `<button class="sq" data-s="${k}" data-i="${i}" data-n="-1" aria-label="Less">−</button><span class="val">${v}</span><button class="sq" data-s="${k}" data-i="${i}" data-n="1" aria-label="More">+</button>`;
@@ -661,7 +666,7 @@ function bells(n, t) {
   const due = (x, k) => { const d = n - x; if (d >= 0 && d < 6e4 && !rung.has(k + +x)) { rung.add(k + +x); return true; } };
   if (on('ramadan') && F.suhoor && hij(n).m === 9 && due(t[0] - F.suhoor * 6e4, 's') && mode !== 'athan') return suhoor();
   duas(n, t);
-  if (on('remind')) { const j = jumuah(n), a = show4.p !== 'en'; FIVE.filter(i => !(i === 2 && j.length)).map(i => [t[i], NAR[i], NAMES[i]]).concat(j.map(x => [x, 'الجمعة', 'Jumu’ah'])).forEach(x => { if (due(x[0] - F.remind * 6e4, 'r') && mode !== 'athan') { toast((a ? `<span class="ar">${x[1]}</span>` : x[2]) + `<span>in ${F.remind} min</span>`); chime(); } }); }
+  if (on('remind') && (store.get('features', F).on || {}).remind) { const j = jumuah(n), a = show4.p !== 'en'; FIVE.filter(i => !(i === 2 && j.length)).map(i => [t[i], NAR[i], NAMES[i]]).concat(j.map(x => [x, 'الجمعة', 'Jumu’ah'])).forEach(x => { if (due(x[0] - F.remind * 6e4, 'r') && mode !== 'athan') { toast((a ? `<span class="ar">${x[1]}</span>` : x[2]) + `<span>in ${F.remind} min</span>`); chime(); } }); }
 }
 
 /* Settings screen */
