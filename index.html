@@ -426,7 +426,7 @@ function drawFace(s, extra, tar, fri) {
     o += (extra || festival() ? time(40, 49, festival() ? 530 : 560, 233) : time(38, 46, 618, 274)) + at(48, 284, 650, 'ex', 'font-size:30px', fitted(extra)) + at(610, 54, 426, '', 'font-size:56px;text-align:right', day) + at(610, 116, 426, '', 'font-size:56px;text-align:right', md) + at(610, 178, 426, 'hj', 'font-size:48px;text-align:right', hj) + wv(610, 246, 426);
     const fl = s.hold ? ' flash' : '', dl = s.hold ? `animation-delay:-${Date.now() % 5000}ms` : '';
     o += at(36, 344, 1008, 'band', '', '', 224) + at(62, 350, 290, 'h' + fl, dl, `<div data-fit style="display:inline-block">${nm(i, 122, ar ? 92 : 70)}</div>`, 212) + at(322, 350, 456, 'h c' + fl, dl, big(150, 36) + (sub ? `<small style="margin-top:calc(-6px - .3em)">${sub}</small>` : ''), 212) + ring(912, 456, .415) + cd(912, 456);
-    const r = cells.filter(c => c[0] !== i), W = 820 / r.length, six = r.length > 5, a = low ? 39 : six ? 42 : 52, z0 = low ? (six ? 40 : 45) : six ? 45 : 55;
+    const r = cells.filter(c => c[0] !== i).reverse(), W = 820 / r.length, six = r.length > 5, a = low ? 39 : six ? 42 : 52, z0 = low ? (six ? 40 : 45) : six ? 45 : 55;
     r.forEach(([k, x, z], j) => { o += at(130 + j * W, 588, W + 1, 'p', 'border-width:0 ' + (j < r.length - 1 ? 1 : 0) + 'px 0 0', `<div style="text-align:center"><span data-fitw="${W - 12}" style="display:inline-block">${nm(k, a, a * .74)}</span></div><div style="margin-top:${six ? 8 : 0}px;font-size:${z ? z0 - 4 : z0}px">${hm(x)[0]}</div>${z ? `<small>${z}</small>` : ''}`, low ? 128 : 184); });
     orn += charm(650, 24, 52, .82);
   $('dial').innerHTML = frame() + orn; $('fc').innerHTML = o; fitText(); drawArc(s.target - n); seconds();
