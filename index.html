@@ -8,16 +8,16 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Athan Clock">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#ECEFEB">
+<meta name="theme-color" content="#3A3C3A">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=El+Messiri:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#ECEFEB;--panel:#F8F9F7;--ink:#1E2B28;--line:#9AA79F;--hair:#C3CCC4;--brass:#765A28;--gold:#C8B27C;--green:#2F4A43;--soft:#DDE3DD}
+:root{--bg:#3A3C3A;--panel:#434543;--ink:#E4E2D8;--line:#6E726D;--hair:#575B57;--brass:#CDB67E;--gold:#CDB67E;--green:#4F7466;--soft:#4C514D;--err:#F0A595;--field:#2A3F39}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);overscroll-behavior:none}
-body.green{background:var(--green)}
+body.green{background:var(--field)}
 #stage{position:fixed;left:50%;top:50%;width:1080px;height:810px;transform-origin:0 0;color:var(--ink);font-family:'El Messiri',Georgia,serif;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:none}
 .screen{position:absolute;inset:0;overflow:hidden;background:var(--bg)}
 [hidden]{display:none!important}
@@ -46,6 +46,7 @@ h1{margin:0;font-weight:600}
 #nav{left:728px;top:694px;width:304px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}#nav .btn{padding:0;font-size:18px}
 #warn{left:172px;top:736px;width:400px;height:48px;border:0;background:var(--brass);color:#fff;font-size:18px;font-weight:600;z-index:2}
 #mid.soon{color:#fff;top:302px}#mid.soon #left{color:#E6D3A0;font-size:52px;line-height:1.1}
+#bseg button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:0}#bseg i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}#city::placeholder{color:var(--ink);opacity:.72}
 /* calendar */
 #grid{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:6px}
 .day{position:relative;border:1px solid var(--hair);background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
@@ -65,20 +66,20 @@ h1{margin:0;font-weight:600}
 #list .card.on{background:var(--green);color:#fff;outline-color:var(--gold)}#list .pp{width:108px;height:108px;border:0;background:transparent;padding:0;margin-top:12px}
 #set .col{position:absolute;top:182px;width:478px}#set h2{margin:0 0 6px;font-size:23px;font-weight:600;line-height:1.3}
 .ln{display:flex;align-items:center;gap:10px;height:50px;border-top:1px solid var(--hair);font-size:19px}.ln:last-child{border-bottom:1px solid var(--hair)}
-.ln b{font-weight:600}.ln .st{flex:1;font-size:17px;white-space:nowrap}.ln .no{color:#8A3324}
+.ln b{font-weight:600}.ln .st{flex:1;font-size:17px;white-space:nowrap}.ln .no{color:var(--err)}
 .lk{height:46px;min-width:46px;border:0;background:transparent;color:var(--brass);font-size:18px;font-weight:600;padding:0 4px;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
 .seg{display:flex;border:1px solid var(--brass);margin-left:auto}.seg button{height:44px;min-width:84px;border:0;background:var(--panel);font-size:18px;font-weight:600}.seg button+button{border-left:1px solid var(--brass)}.seg button[aria-pressed=true]{background:var(--green);color:#fff}
 #city{flex:1;min-width:0;height:48px;border:1px solid var(--brass);border-radius:0;background:var(--panel);color:var(--ink);font:500 19px 'El Messiri',Georgia,serif;padding:0 12px;-webkit-user-select:text;user-select:text;-webkit-appearance:none}
 #hits{position:absolute;left:0;right:0;z-index:3;background:var(--panel);border:1px solid var(--brass)}#hits button{display:block;width:100%;height:48px;border:0;border-bottom:1px solid var(--hair);background:transparent;text-align:left;padding:0 12px;font-size:18px}
 #calc .ln{height:45px}#calc .nm{width:150px}#calc .tm{flex:1;font-size:22px;font-weight:600}#calc .sq{height:43px;width:46px;border-width:0 1px}#calc .ad{width:62px;text-align:center;font-size:17px;white-space:nowrap}
 #hadith{z-index:4}
-#player{left:44px;top:548px;width:992px;height:210px;background:var(--green);color:#fff;padding:22px 30px 14px;display:flex;flex-direction:column;justify-content:space-between;outline:1px solid var(--gold);outline-offset:-7px}
+#player{left:44px;top:548px;width:992px;height:210px;background:var(--field);color:#fff;padding:22px 30px 14px;display:flex;flex-direction:column;justify-content:space-between;outline:1px solid var(--gold);outline-offset:-7px}
 #player .o{width:132px;height:50px;border:1px solid var(--gold);background:transparent;font-size:18px;font-weight:600}#player .o.on{background:var(--panel);color:var(--green)}
 #player .i{width:52px;height:52px;border:0;background:transparent;padding:0}
 #seek{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:0;background:transparent}
 #seek::-webkit-slider-runnable-track{height:6px;background:linear-gradient(#E0CD9C,#E0CD9C) 0/var(--p,0%) 100% no-repeat #6F877F}
 #seek::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#F8F9F7;border:2px solid var(--gold)}
-#athan,#start{background:var(--green);z-index:5}
+#athan,#start{background:var(--field);z-index:5}
 .arch{position:absolute;left:270px;top:244px;width:540px;text-align:center}
 </style>
 </head>
@@ -91,7 +92,7 @@ h1{margin:0;font-weight:600}
   <div class="abs" id="dates"></div>
   <div class="abs" id="rows"></div>
   <button class="abs" id="face" data-go="set" aria-label="Open settings" style="left:42px;top:75px;width:660px;height:660px;border:0;border-radius:50%;background:transparent;padding:0"></button>
-  <button class="abs" id="gear" data-go="set" aria-label="Settings"><svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><path d="M30.0 3.0L37.9 10.9L49.1 10.9L49.1 22.1L57.0 30.0L49.1 37.9L49.1 49.1L37.9 49.1L30.0 57.0L22.1 49.1L10.9 49.1L10.9 37.9L3.0 30.0L10.9 22.1L10.9 10.9L22.1 10.9Z" fill="#F8F9F7" stroke="#765A28" stroke-width="2.2"/><path d="M36.5 14.3L39.2 20.8L45.7 23.5L43.0 30.0L45.7 36.5L39.2 39.2L36.5 45.7L30.0 43.0L23.5 45.7L20.8 39.2L14.3 36.5L17.0 30.0L14.3 23.5L20.8 20.8L23.5 14.3L30.0 17.0Z" fill="#2F4A43"/><circle cx="30" cy="30" r="5.5" fill="#F8F9F7"/></svg></button>
+  <button class="abs" id="gear" data-go="set" aria-label="Settings"><svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><path d="M30.0 3.0L37.9 10.9L49.1 10.9L49.1 22.1L57.0 30.0L49.1 37.9L49.1 49.1L37.9 49.1L30.0 57.0L22.1 49.1L10.9 49.1L10.9 37.9L3.0 30.0L10.9 22.1L10.9 10.9L22.1 10.9Z" style="fill:var(--panel);stroke:var(--brass)" stroke-width="2.2"/><path d="M36.5 14.3L39.2 20.8L45.7 23.5L43.0 30.0L45.7 36.5L39.2 39.2L36.5 45.7L30.0 43.0L23.5 45.7L20.8 39.2L14.3 36.5L17.0 30.0L14.3 23.5L20.8 20.8L23.5 14.3L30.0 17.0Z" style="fill:var(--green)"/><circle cx="30" cy="30" r="5.5" style="fill:var(--panel)"/></svg></button>
   <div class="abs" id="nav"><button class="btn" data-go="cal">Calendar</button><button class="btn" data-go="quran" id="navq">Qur’an</button><button class="btn" id="nava">AirPlay</button></div>
   <button class="abs" id="kahf" hidden></button>
 </section>
@@ -148,6 +149,9 @@ h1{margin:0;font-weight:600}
     <h2 style="margin-top:14px">Names</h2>
     <div class="ln"><b>Prayers</b><div class="seg" id="pseg"></div></div>
     <div class="ln"><b>Surahs</b><div class="seg" id="sseg"></div></div>
+    <h2 style="margin-top:14px">Background</h2>
+    <div class="seg" id="bseg"></div>
+    <div id="bnote" style="font-size:16px;line-height:1.4;margin-top:6px"></div>
   </div>
   <div class="col" style="left:558px">
     <h2>Location</h2>
@@ -195,7 +199,7 @@ h1{margin:0;font-weight:600}
     <div style="font-size:21px;line-height:1.5;margin:10px auto 22px;width:400px">Tap start once so the iPad allows sound. Then leave this page open.</div>
     <button class="solid" id="go" style="width:360px">Start clock</button>
     <div><button class="btn" id="tofiles" style="width:360px;margin-top:14px">Settings</button></div>
-    <div id="need" style="font-size:18px;line-height:1.4;margin-top:14px;color:#8A3324;font-weight:600"></div>
+    <div id="need" style="font-size:18px;line-height:1.4;margin-top:14px;color:var(--err);font-weight:600"></div>
   </div>
 </section>
 </div>
@@ -217,7 +221,13 @@ const FILES = { athan: 'athan', fajr: 'athan-fajr', kahf: 'al-kahf', baqarah: 'a
 /* --------------------------------------------- */
 
 const $ = id => document.getElementById(id);
-const C = { BG: '#ECEFEB', PANEL: '#F8F9F7', INK: '#1E2B28', LINE: '#9AA79F', BRASS: '#765A28', GOLD: '#C8B27C', GREEN: '#2F4A43', SOFT: '#DDE3DD' };
+const THEMES = {
+  light: ['#ECEFEB', '#F8F9F7', '#1E2B28', '#9AA79F', '#C3CCC4', '#765A28', '#C8B27C', '#2F4A43', '#DDE3DD', '#AEBDB3', '#6F7E76', '#CFC4AC', '#E4DCC8', '#8A3324', '#2F4A43'],
+  paper: ['#C9C8C0', '#D4D3CB', '#1D2422', '#8B8D85', '#A9AAA2', '#5A4119', '#C2AA70', '#2B443D', '#B7BBB1', '#96A299', '#5F6A63', '#B5A685', '#BDB08F', '#7A2417', '#2B443D'],
+  gray: ['#A9A9A2', '#B5B5AE', '#161C1A', '#70736C', '#8C8E87', '#432F0E', '#C9B27A', '#263D36', '#989D94', '#7C8980', '#4C554F', '#9C8F70', '#A39676', '#66190E', '#263D36'],
+  dark: ['#3A3C3A', '#434543', '#E4E2D8', '#6E726D', '#575B57', '#CDB67E', '#CDB67E', '#4F7466', '#4C514D', '#66756C', '#8D968F', '#6B6148', '#6B6148', '#F0A595', '#2A3F39']
+};
+const KEYS = ['BG', 'PANEL', 'INK', 'LINE', 'HAIR', 'BRASS', 'GOLD', 'GREEN', 'SOFT', 'ARC', 'TICK', 'DONE', 'SPECIAL', 'ERR', 'FIELD'], C = {};
 const store = { get(k, d) { try { const v = localStorage.getItem('athan.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('athan.' + k, JSON.stringify(v)); } catch (e) {} } };
 // Add ?now=2027-02-17T16:19 to the address to preview another date and time.
 const q = new URLSearchParams(location.search).get('now');
@@ -265,9 +275,17 @@ const frame = () => { let b = `<rect x="16" y="16" width="1048" height="778" fil
 const ART = {
   cal: () => frame() + `<g transform="translate(44 128)">${P(tiles(0, 0, 31, 1, 32), 'none', C.GREEN, 1.1)}<path d="M0 .5H992M0 31.5H992" stroke="${C.BRASS}"/></g>`,
   hadith: () => { const W = 1016, H = 738; let k = tiles(0, 0, 24, 1, 42.33) + tiles(0, H - 42.33, 24, 1, 42.33) + tiles(0, 42.33, 1, 15, 43.55) + tiles(W - 42.33, 42.33, 1, 15, 43.55); return `<rect width="1080" height="810" fill="${C.BG}"/><g transform="translate(32 36)"><rect width="${W}" height="${H}" fill="${C.PANEL}"/>${P(k, 'none', C.GREEN, 1.2)}<rect x="1" y="1" width="${W - 2}" height="${H - 2}" fill="none" stroke="${C.BRASS}" stroke-width="2"/><rect x="43" y="43" width="${W - 86}" height="${H - 86}" fill="${C.PANEL}" stroke="${C.BRASS}" stroke-width="2"/><rect x="50" y="50" width="${W - 100}" height="${H - 100}" fill="none" stroke="${C.LINE}"/><path d="M210 66H806L834 96L806 126H210L182 96Z" fill="${C.SOFT}" stroke="${C.BRASS}" stroke-width="1.5"/>${P(star(182, 96, 16) + star(834, 96, 16), C.PANEL, C.BRASS, 1.5) + P(star(182, 96, 6) + star(834, 96, 6), C.GREEN)}</g>`; },
-  arch: () => { const a = o => `M${230 + o} 830V440C${230 + o} ${270 + o * .6} 430 ${200 + o} 540 ${74 + o * 1.35}C650 ${200 + o} ${850 - o} ${270 + o * .6} ${850 - o} 440V830Z`; return P(tiles(0, 0, 12, 9, 90), 'none', '#7F968D', 1.3) + P(a(0), C.GREEN, C.GOLD, 3) + P(a(12), 'none', C.GOLD, 1) + P(a(24), C.PANEL, C.GOLD, 2) + P(star(540, 196, 34), 'none', C.BRASS, 2) + P(star(540, 196, 23, 22.5), 'none', C.GREEN, 1.5) + P(star(540, 196, 9), C.BRASS); }
+  arch: () => { const a = o => `M${230 + o} 830V440C${230 + o} ${270 + o * .6} 430 ${200 + o} 540 ${74 + o * 1.35}C650 ${200 + o} ${850 - o} ${270 + o * .6} ${850 - o} 440V830Z`; return P(tiles(0, 0, 12, 9, 90), 'none', worn === 'dark' ? '#4A635B' : '#7F968D', 1.3) + P(a(0), C.FIELD, C.GOLD, 3) + P(a(12), 'none', C.GOLD, 1) + P(a(24), C.PANEL, C.GOLD, 2) + P(star(540, 196, 34), 'none', C.BRASS, 2) + P(star(540, 196, 23, 22.5), 'none', C.GREEN, 1.5) + P(star(540, 196, 9), C.BRASS); }
 };
-document.querySelectorAll('[data-art]').forEach(s => { s.innerHTML = ART[s.dataset.art](); });
+/* Background: light, paper, gray, dark, or auto (paper by day, dark from Maghrib to sunrise) */
+let theme = store.get('theme', 'dark'), worn = '';
+function dress() {
+  let t = theme; if (t === 'auto') { const n = now(), x = times(n); t = n >= x[1] && n < x[4] ? 'paper' : 'dark'; } if (!THEMES[t]) t = 'dark'; if (t === worn) return false; worn = t;
+  KEYS.forEach((k, i) => { C[k] = THEMES[t][i]; document.documentElement.style.setProperty('--' + k.toLowerCase(), C[k]); });
+  document.querySelector('meta[name=theme-color]').content = C.BG;
+  document.querySelectorAll('[data-art]').forEach(s => { s.innerHTML = ART[s.dataset.art](); }); return true;
+}
+dress();
 
 /* Clock screen */
 const ang = d => (d.getHours() + d.getMinutes() / 60 - 12) * 15;
@@ -282,13 +300,14 @@ function state() {
 }
 const pname = i => show4.p === 'ar' ? `<div class="ar only" lang="ar">${NAR[i]}</div>` : show4.p === 'en' ? `<b class="big">${NAMES[i]}</b>` : `<div><b>${NAMES[i]}</b><div class="ar" lang="ar">${NAR[i]}</div></div>`;
 function drawClock() {
+  if (dress()) { drawQ(); if (!$('cal').hidden) drawCal(); }
   const s = state(), { n, t, h } = s, A4 = show4.p !== 'en'; let b = '';
   b += `<circle r="326" fill="${C.PANEL}" stroke="${C.BRASS}" stroke-width="2"/><circle r="320" fill="none" stroke="${C.LINE}"/>`;
   if (s.ram) {
     let len = 29; if (hij(addDays(n, 30 - h.d)).m === 9) len = 30;
     for (let i = 0; i < len; i++) {
       const a = i * 360 / len, x = 287 * Math.sin(a * R), y = -287 * Math.cos(a * R), k = i + 1;
-      const [f, st, tx] = k === h.d ? [C.GREEN, C.GREEN, '#fff'] : k < h.d ? ['#CFC4AC', C.BRASS, C.INK] : k > 20 ? [C.SOFT, C.GREEN, C.INK] : [C.PANEL, C.LINE, C.INK];
+      const [f, st, tx] = k === h.d ? [C.GREEN, C.GREEN, '#fff'] : k < h.d ? [C.DONE, C.BRASS, C.INK] : k > 20 ? [C.SOFT, C.GREEN, C.INK] : [C.PANEL, C.LINE, C.INK];
       b += P(star(x, y, 29, a), f, st, 1.5) + `<text x="${x}" y="${y + 6}" text-anchor="middle" font-size="17" font-weight="600" fill="${tx}">${k}</text>`;
     }
   } else {
@@ -298,9 +317,9 @@ function drawClock() {
   b += `<circle r="252" fill="none" stroke="${C.BRASS}" stroke-width="2"/><circle r="222" fill="none" stroke="${C.LINE}"/>`;
   b += P(arc(237, ang(t[0]), ang(t[4])), 'none', C.SOFT, 22);
   const fasting = s.ram && !s.early && s.cur < 4; let a0 = ang(fasting ? t[0] : t[s.cur]), a1 = ang(n); if (a1 < a0) a1 += 360;
-  if (a1 > a0) b += P(arc(237, a0, a1), 'none', '#AEBDB3', 22);
+  if (a1 > a0) b += P(arc(237, a0, a1), 'none', C.ARC, 22);
   let k = ''; for (let i = 0; i < 96; i++) { const a = i * 3.75 * R, r2 = i % 4 ? 228 : 234; k += `M${222 * Math.sin(a)} ${-222 * Math.cos(a)}L${r2 * Math.sin(a)} ${-r2 * Math.cos(a)}`; }
-  b += P(k, 'none', '#6F7E76');
+  b += P(k, 'none', C.TICK);
   t.forEach((x, i) => { const a = ang(x), on = i === s.nxt; b += P(star(237 * Math.sin(a * R), -237 * Math.cos(a * R), 14, a), on ? C.GREEN : C.PANEL, on ? C.GREEN : C.BRASS, 2) + `<text transform="rotate(${a}) translate(0 -${A4 ? 198 : 200})" text-anchor="middle" font-size="${A4 ? 23 : 17}" font-weight="${A4 ? 700 : 600}" ${A4 ? 'font-family="Amiri,serif" ' : ''}fill="${C.INK}">${A4 ? NAR[i] : NAMES[i]}</text>`; });
   const a = ang(n) * R; b += `<circle cx="${237 * Math.sin(a)}" cy="${-237 * Math.cos(a)}" r="13" fill="${C.BRASS}" stroke="${C.PANEL}" stroke-width="3"/>`;
   b += `<circle r="184" fill="none" stroke="${C.LINE}"/><circle r="179" fill="${s.soon ? C.GREEN : 'none'}" stroke="${s.soon ? C.GOLD : C.BRASS}" stroke-width="${s.soon ? 4 : 1}"/>`;
@@ -326,7 +345,7 @@ function drawCal() {
   $('mrange').textContent = G(days[0], { month: 'long', day: 'numeric' }) + ' to ' + G(days[days.length - 1], { month: 'long', day: 'numeric', year: 'numeric' });
   const sp = []; let c = '<div></div>'.repeat(days[0].getDay());
   days.forEach((d, i) => { const k = i + 1, nm = SPECIAL[h.m + '-' + k], td = d.toDateString() === t.toDateString(); if (nm) sp.push(k + ' ' + nm);
-    c += `<div class="day${td ? ' today' : k > 12 && k < 16 ? ' white' : ''}${nm ? ' sp' : ''}">${nm ? `<svg viewBox="0 0 84 84">${P(star(42, 42, 41), td ? '#486159' : '#E4DCC8', C.BRASS, 1.5)}</svg>` : ''}<b>${k}</b><span>${G(d, { month: 'short', day: 'numeric' })}</span></div>`; });
+    c += `<div class="day${td ? ' today' : k > 12 && k < 16 ? ' white' : ''}${nm ? ' sp' : ''}">${nm ? `<svg viewBox="0 0 84 84">${P(star(42, 42, 41), td ? '#486159' : C.SPECIAL, C.BRASS, 1.5)}</svg>` : ''}<b>${k}</b><span>${G(d, { month: 'short', day: 'numeric' })}</span></div>`; });
   $('grid').innerHTML = c;
   $('legend').textContent = 'Shaded: white days, 13 to 15' + (sp.length ? '   ·   Star: ' + sp.join(', ') : '');
   const inR = hij(t).m === 9, up = upcoming(), bn = inR ? 'Eid al-Fitr' : 'Ramadan', big = up.find(e => e.n === bn && (e.i > 0 || !inR));
@@ -500,7 +519,7 @@ function drawKahf() { const k = slot(), b = $('kahf'); b.hidden = !k; $('clock')
 function drawQ() {
 
   $('qmsg').textContent = msg || 'The clock stays on while it plays. It stops for the athan, then continues'; $('navq').textContent = Q.playing ? 'Qur’an ▸' : 'Qur’an';
-  $('list').innerHTML = Object.keys(SU).map(k => { const on = Q.playing && Q.k === k, m = show4.s; return `<div class="card${k === Q.k ? ' on' : ''}">${m !== 'en' ? `<span class="ar" lang="ar" style="font-size:${m === 'ar' ? 82 : 66}px;font-weight:700;line-height:1.3">${SU[k][2]}</span>` : ''}${m !== 'ar' ? `<b style="font-size:${m === 'en' ? 50 : 30}px;font-weight:600;line-height:1.25">${SU[k][1]}</b>` : ''}<span style="font-size:18px;line-height:1.4">${have[k] && !have[k].length ? 'Not added yet. Choose the file in Settings' : SU[k][3]}</span><button class="pp" data-k="${k}" aria-label="${on ? 'Pause' : 'Play'} ${SU[k][1]}"><svg width="108" height="108" viewBox="0 0 84 84">${P(star(42, 42, 41), k === Q.k ? C.PANEL : C.GREEN, C.GOLD, 2)}<g transform="translate(26 26) scale(.95)" fill="${k === Q.k ? C.GREEN : '#fff'}">${on ? IC.pause : IC.play}</g></svg></button></div>`; }).join('');
+  $('list').innerHTML = Object.keys(SU).map(k => { const on = Q.playing && Q.k === k, m = show4.s; return `<div class="card${k === Q.k ? ' on' : ''}">${m !== 'en' ? `<span class="ar" lang="ar" style="font-size:${m === 'ar' ? 82 : 66}px;font-weight:700;line-height:1.3">${SU[k][2]}</span>` : ''}${m !== 'ar' ? `<b style="font-size:${m === 'en' ? 50 : 30}px;font-weight:600;line-height:1.25">${SU[k][1]}</b>` : ''}<span style="font-size:18px;line-height:1.4">${have[k] && !have[k].length ? 'Not added yet. Choose the file in Settings' : SU[k][3]}</span><button class="pp" data-k="${k}" aria-label="${on ? 'Pause' : 'Play'} ${SU[k][1]}"><svg width="108" height="108" viewBox="0 0 84 84">${P(star(42, 42, 41), k === Q.k ? C.PANEL : C.GREEN, C.GOLD, 2)}<g transform="translate(26 26) scale(.95)" fill="${k === Q.k ? C.INK : '#fff'}">${on ? IC.pause : IC.play}</g></svg></button></div>`; }).join('');
 }
 function playQ(frac) {
   if (mode === 'athan') return; const p = parts();
@@ -540,10 +559,14 @@ $('tofiles').onclick = () => { show('set'); $('start').hidden = true; fit(); };
 function drawSet() {
   $('place').textContent = [loc.name, loc.area].filter(Boolean).join(', ');
   $('method').textContent = `ISNA method: Fajr ${FAJR_ANGLE}°, Isha ${ISHA_ANGLE}°. Asr: ${ASR_SHADOW === 1 ? 'Standard' : 'Hanafi'}`;
+  $('bseg').innerHTML = BG.map(o => `<button type="button" data-v="${o[0]}" aria-pressed="${theme === o[0]}"><i style="background:${o[2]}"></i>${o[1]}</button>`).join('');
+  $('bnote').textContent = theme === 'auto' ? 'Paper by day, dark from Maghrib to sunrise' : '';
   const t = times(now()), a = show4.p !== 'en';
   $('calc').innerHTML = t.map((x, i) => `<div class="ln"><span class="nm${a ? ' ar' : ''}" style="font-size:${a ? 25 : 20}px;font-weight:${a ? 700 : 600};text-align:left">${a ? NAR[i] : NAMES[i]}</span><span class="tm">${hm(x)[0]} <small style="font-size:15px">${hm(x)[1]}</small></span><button class="sq" data-i="${i}" data-d="-1" aria-label="${NAMES[i]} one minute earlier">−</button><span class="ad">${TUNE[i] ? (TUNE[i] > 0 ? '+' : '−') + Math.abs(TUNE[i]) + ' min' : '0 min'}</span><button class="sq" data-i="${i}" data-d="1" aria-label="${NAMES[i]} one minute later">+</button></div>`).join('');
   for (const [id, k] of [['pseg', 'p'], ['sseg', 's']]) $(id).innerHTML = [['ar', 'Arabic'], ['en', 'English'], ['both', 'Both']].map(o => `<button type="button" data-v="${o[0]}" aria-pressed="${show4[k] === o[0]}">${o[1]}</button>`).join('');
 }
+const BG = [['light', 'Light', '#ECEFEB'], ['paper', 'Paper', '#C9C8C0'], ['gray', 'Gray', '#A9A9A2'], ['dark', 'Dark', '#3A3C3A'], ['auto', 'Auto', 'linear-gradient(90deg,#C9C8C0 50%,#3A3C3A 50%)']];
+$('bseg').onclick = e => { const b = e.target.closest('button'); if (b) { theme = b.dataset.v; store.set('theme', theme); redraw(); } };
 const redraw = () => { drawClock(); drawFiles(); drawQ(); drawSet(); };
 $('calc').onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; TUNE[i] = Math.max(-30, Math.min(30, TUNE[i] + +b.dataset.d)); store.set('tune', TUNE); redraw(); };
 for (const [id, k] of [['pseg', 'p'], ['sseg', 's']]) $(id).onclick = e => { const b = e.target.closest('button'); if (b) { show4[k] = b.dataset.v; store.set('names.' + k, show4[k]); redraw(); } };
