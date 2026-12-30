@@ -63,6 +63,7 @@ input[type=time]{height:46px;min-width:140px;border:1px solid var(--brass);borde
 /* the large faces: circle, band and list */
 #fc{inset:0;pointer-events:none;line-height:1;white-space:nowrap;font-weight:600}#fc>div,#fc>svg{position:absolute}
 #fc .ar{line-height:1.3;font-weight:700}#fc .tight{line-height:1.12!important}#fc .now{letter-spacing:-.04em}#fc .hj{color:var(--brass)}#fc .ex{font-size:28px;line-height:36px;color:var(--brass)}#fc .ex .ar{font-size:36px;line-height:36px;margin-right:calc(14px - .35em);color:var(--gold)}
+#fc .ap{font-style:normal;font-size:44px;letter-spacing:0;margin-left:-4px}
 #fc .w{display:flex;align-items:center;gap:14px;font-size:62px}
 #fc .band{left:36px;box-sizing:border-box;background:var(--green);border:3px solid var(--gold);box-shadow:0 8px 26px rgba(0,0,0,.4)}
 #fc .h{color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}#fc .h small{font-size:28px;font-weight:600;line-height:1.2;color:#F6EBCB}#fc .h i{font-style:normal;letter-spacing:0;margin-left:-.15em}#fc .h em{font-style:normal;letter-spacing:-.045em}#fc .p>div:nth-child(2){letter-spacing:-.02em}
@@ -414,7 +415,7 @@ function drawFace(s, extra, tar, fri) {
   const nm = (k, a, e, g = 0) => { const A = k === 9 ? 'التراويح' : k === 2 && fri ? 'الجمعة' : NAR[k], E = k === 9 ? 'Taraweeh' : k === 2 && fri ? 'Jumu’ah' : NAMES[k]; return (en ? `<div style="font-size:${ar ? e * .72 : e}px;line-height:1.15">${E}</div>` : '') + (ar ? `<div class="ar" lang="ar" style="font-size:${en ? a * .72 : a}px${en ? ';line-height:1.15' : ''}">${A}</div>` : ''); };
   const at = (x, y, w, cls, st, b, hh) => `<div class="${cls}" style="left:${x}px;top:${y}px;width:${w}px;${hh ? `height:${hh}px;` : ''}${st}">${b}</div>`;
   const fitted = b => `<span data-fit style="display:inline-block">${b}</span>`;
-  const time = (x, y, w, z) => at(x, y, w, 'now', `font-size:${z}px`, fitted($('time').innerHTML));
+  const time = (x, y, w, z) => at(x, y, w, 'now', `font-size:${z}px`, fitted($('time').innerHTML) + `<i class="ap">${hm(n)[1]}</i>`);
   const big = (z, a) => `<em style="font-size:${z}px">${hm(ht)[0]}<i style="font-size:${a}px">${hm(ht)[1]}</i></em>`;
   const hj = `<bdi class="ar" lang="ar">${h.d} ${MAR[h.m - 1]} ${h.y}</bdi>`, G2 = o => G(n, o), day = G2({ weekday: 'long' }), md = G2({ month: 'long', day: 'numeric' }), sh = G2({ weekday: 'long', month: 'short', day: 'numeric' });
   const wv = (x, y, w) => wxFresh() ? at(x, y, w, 'w', 'justify-content:flex-end', wxIcon(skyIcon(wx.c, wx.d, wx.w), 72) + deg(wx.t)) : '';
@@ -423,7 +424,7 @@ function drawFace(s, extra, tar, fri) {
   const cd = (x, y) => at(x - 85, y - 60, 170, 'cd' + (s.hold ? ' three' : ''), '', `<div>${s.hold ? (ar ? `<div class="ar">${nxName[0]}</div>` : `<div class="e">${nxName[1]}</div>`) : ''}<div class="fleft">${lines(s.left)}</div></div>`, 120);
   const cells = t.map((x, k) => k === 2 && fri ? [k, next || s.jum[s.jum.length - 1], 'Athan ' + hm(x)[0]] : [k, k === 0 && (s.nx === 0 && !s.early) && tgt ? tgt : x, '']); if (tar) cells.push([9, tar, '']);
   const low = $('clock').classList.contains('fri'); let o = '', orn = bunting();
-    o += (extra || festival() ? time(40, 49, festival() ? 530 : 560, 233) : time(38, 46, 618, 274)) + at(48, 284, 650, 'ex', 'font-size:30px', fitted(extra)) + at(610, 54, 426, '', 'font-size:56px;text-align:right', day) + at(610, 116, 426, '', 'font-size:56px;text-align:right', md) + at(610, 178, 426, 'hj', 'font-size:48px;text-align:right', hj) + wv(610, 246, 426);
+    o += (extra || festival() ? time(40, 49, festival() ? 530 : 560, 233) : time(38, 46, 575, 274)) + at(48, 284, 650, 'ex', 'font-size:30px', fitted(extra)) + at(610, 54, 426, '', 'font-size:56px;text-align:right', day) + at(610, 116, 426, '', 'font-size:56px;text-align:right', md) + at(698, 178, 338, 'hj', 'font-size:48px;text-align:right', fitted(hj)) + wv(610, 246, 426);
     const fl = s.hold ? ' flash' : '', dl = s.hold ? `animation-delay:-${Date.now() % 5000}ms` : '';
     o += at(36, 344, 1008, 'band', '', '', 224) + at(62, 350, 290, 'h' + fl, dl, `<div data-fit style="display:inline-block">${nm(i, 122, ar ? 92 : 70)}</div>`, 212) + at(322, 350, 456, 'h c' + fl, dl, big(150, 36) + (sub ? `<small style="margin-top:calc(-6px - .3em)">${sub}</small>` : ''), 212) + ring(912, 456, .415) + cd(912, 456);
     const r = cells.filter(c => c[0] !== i).reverse(), W = 820 / r.length, six = r.length > 5, a = low ? 39 : six ? 42 : 52, z0 = low ? (six ? 40 : 45) : six ? 45 : 55;
