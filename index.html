@@ -63,13 +63,20 @@ input[type=time]{height:46px;min-width:140px;border:1px solid var(--brass);borde
 /* the large faces: circle, band and list */
 #fc{inset:0;pointer-events:none;line-height:1;white-space:nowrap;font-weight:600}#fc>div,#fc>svg{position:absolute}
 #fc .ar{line-height:1.3;font-weight:700}#fc .tight{line-height:1.12!important}#fc .now{letter-spacing:-.04em}#fc .hj{color:var(--brass)}#fc .ex{font-size:28px;line-height:36px;color:var(--brass)}#fc .ex .ar{font-size:36px;line-height:36px;margin-right:calc(14px - .35em);color:var(--gold)}
+#fc .hr{display:block;box-sizing:content-box;padding:.08em .1em;margin:-.08em -.1em;font-size:86px;line-height:.86;white-space:nowrap}#fc .hr.two{font-size:77px}#fc .hr i{font-style:normal;font-size:34px;margin:-.3em -.35em -.3em -.26em}#fc .hr.mn{font-size:68px}#fc .hr.mn i{font-size:27px}#fc .hr.mn.one{font-size:88px}#fc .hr.mn.one i{display:block;font-size:29px;line-height:1;margin:-.42em 0 -.3em}#fc .lo{display:block;font-size:25px;line-height:1.1;margin-top:5px}#fc .three .lo{display:none}#fc .three .hr,#fc .three .hr.two,#fc .three .hr.mn,#fc .three .hr.mn.one{font-size:70px;line-height:.86}#fc .three .hr i,#fc .three .hr.mn i,#fc .three .hr.mn.one i{display:inline;font-size:30px;margin:-.3em -.35em -.3em -.26em}
+.wspin{animation:wspin 48s linear infinite}@keyframes wspin{to{transform:rotate(360deg)}}
+.wtw{animation:wtw 3.2s ease-in-out infinite}@keyframes wtw{50%{opacity:.25}}
+.wdrop{animation:wdrop 1.4s linear infinite}@keyframes wdrop{0%{transform:translateY(-7px);opacity:0}30%{opacity:1}75%{opacity:1}100%{transform:translateY(6px);opacity:0}}
+.wfall{animation:wfall 3s linear infinite}@keyframes wfall{0%{transform:translateY(-6px);opacity:0}30%{opacity:1}75%{opacity:1}100%{transform:translateY(6px);opacity:0}}
+.wblow{animation:wblow 3s ease-in-out infinite}@keyframes wblow{50%{transform:translateX(4px)}}
+.wzap{animation:wzap 3s linear infinite}@keyframes wzap{0%,60%,70%,100%{opacity:1}65%,75%{opacity:.25}}
 #fc .ap{font-style:normal;font-size:44px;letter-spacing:0;margin-left:-4px}
 #fc .w{display:flex;align-items:center;gap:14px;font-size:62px}
 #fc .band{left:36px;box-sizing:border-box;background:var(--green);border:3px solid var(--gold);box-shadow:0 8px 26px rgba(0,0,0,.4)}
 #fc .h{color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}#fc .h small{font-size:28px;font-weight:600;line-height:1.2;color:#F6EBCB}#fc .h i{font-style:normal;letter-spacing:0;margin-left:-.15em}#fc .h em{font-style:normal;letter-spacing:-.045em}#fc .p>div:nth-child(2){letter-spacing:-.02em}
 #fc .c{text-align:center;align-items:center}
 #fc .cd{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.05;font-size:34px;font-variant-numeric:tabular-nums}
-#fc .three{font-size:27px;line-height:1.08}#fc .three .ar{font-size:32px;line-height:1.15;color:var(--brass)}#fc .three .e{font-size:28px;color:var(--brass)}
+#fc .three{font-size:27px;line-height:1.08}#fc .three .ar{font-size:40px;line-height:1.1;color:var(--brass)}#fc .three .e{font-size:30px;line-height:1.15;margin-bottom:7px;color:var(--brass)}
 /* the prayer that was just called: letters turn gold twice every 5 seconds */
 @keyframes called{0%,18%,36%,100%{color:#fff;text-shadow:none}9%,27%{color:#FFD978;text-shadow:0 0 26px rgba(255,214,120,.75)}}
 #fc .h.flash,#fc .h.flash small{animation:called 5s ease-in-out infinite;animation-delay:inherit}
@@ -229,7 +236,7 @@ const NAMES = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'], NAR = ['ا
 
 /* Optional features. Only these start on: holiday (Ramadan and Eid designs), ten (last ten nights). */
 const SAVED = store.get('features', {}), F = Object.assign({ remind: 10, jumuah: ['13:15'], suhoor: 45, taraweeh: '20:00', dim: 'medium' }, SAVED, { on: Object.assign({ holiday: true, ten: true }, SAVED.on) });
-const PLAY = [['athan', 'Athan'], ['chime', 'Chime'], ['rooster', 'Rooster'], ['knock', 'Wood knock'], ['off', 'Off']], callOf = i => (F.call || {})[i] || 'athan';
+const PLAY = [['athan', 'Athan'], ['chime', 'Chime'], ['rooster', 'Rooster'], ['knock', 'Wood knock'], ['off', 'Off']], callOf = i => (F.call || {})[i] || (i ? 'athan' : 'fajr');
 const on = k => !!F.on[k], saveF = () => store.set('features', F), FIVE = [0, 2, 3, 4, 5];
 const clockAt = (d, v) => { const [h, m] = v.split(':').map(Number); return new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m); };
 const jumuah = d => on('jumuah') && d.getDay() === 5 ? F.jumuah.filter(Boolean).sort().map(v => clockAt(d, v)) : [];
@@ -307,11 +314,25 @@ const deg = c => Math.round(unit === 'C' ? c : c * 9 / 5 + 32) + '°';
 const wxFresh = () => unit !== 'off' && wx && Math.abs(Date.now() - wx.at) < 3 * 36e5 && wx.lat === loc.lat && wx.lng === loc.lng;
 /* Which icon: rain, snow, storms and fog come first, then wind from 30 km/h (about 20 mph), then the sky */
 const skyIcon = (c, d, w) => c > 94 ? 'storm' : (c > 70 && c < 78) || c === 85 || c === 86 ? 'snow' : c > 50 ? 'rain' : c > 44 ? 'fog' : w >= 30 ? 'wind' : c > 2 ? 'cloud' : c === 2 ? (d ? 'part' : 'partn') : d ? 'sun' : 'moon';
-function wxIcon(k, z = 38) {
-  const g = `stroke="${C.GOLD}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"`, cloud = (y = 0) => `<path d="M11 ${27 + y}H28A6 6 0 0 0 28.500 ${15 + y}A9 9 0 0 0 11.500 ${14.5 + y}A6.300 6.300 0 0 0 11 ${27 + y}Z" fill="${C.BG}" ${g}/>`;
-  const sun = (x, y, q) => P(star(x, y, q, 0, 12, .7), C.GOLD), moon = (x, y, q) => crescent(x, y, q);
-  const b = { sun: sun(19, 19, 15), moon: moon(20, 19, .95), part: sun(26, 12, 10) + cloud(4), partn: moon(27, 11, .6) + cloud(4), cloud: cloud(-1), fog: cloud(-5) + `<path d="M8 28H30M12 33H26" fill="none" ${g}/>`, rain: cloud(-5) + `<path d="M13 27L11 33M20 27L18 33M27 27L25 33" fill="none" ${g}/>`, snow: cloud(-5) + [12, 19, 26].map(x => P(star(x, 31, 3.200, 0, 6, .5), C.GOLD)).join(''), wind: `<path d="M4 14H22A5 5 0 1 0 17 9M4 20H31A5 5 0 1 1 26 25M4 26H17A4.500 4.500 0 1 1 12.500 30.500" fill="none" ${g}/>`, storm: cloud(-5) + `<path d="M20 24L15 30H21L17 36" fill="none" ${g}/>` }[k];
-  return `<svg width="${z}" height="${z}" viewBox="0 0 38 38" aria-hidden="true">${b.replaceAll(C.GOLD, C.BRASS)}</svg>`;
+function wxIcon(k, size) {
+  const ph = -(Date.now() % 48e3) / 1000 + 's', an = (c, d) => `class="${c}" style="animation-delay:${d || ph}"`;
+  const cloud = (dx = 0, dy = 0, q = 1, f = 'wC') => `<path transform="translate(${dx} ${dy}) scale(${q})" d="M17 50H47A10.500 10.500 0 0 0 48.500 29.100A15.500 15.500 0 0 0 19 25.200A12.500 12.500 0 0 0 17 50Z" fill="url(#${f})" stroke="#7F95A8" stroke-width="1.200"/>`;
+  const sun = (x, y, r) => `<g transform="translate(${x} ${y})"><circle r="${r * 1.95}" fill="url(#wG)"/><g ${an('wspin')}>${Array.from({ length: 12 }, (_, i) => `<path transform="rotate(${i * 30})" d="M${-r * .17} ${-r * 1.2}L0 ${-r * (i % 2 ? 1.55 : 1.85)}L${r * .17} ${-r * 1.2}Z" fill="${i % 2 ? '#FFC533' : '#F79A1E'}" stroke="${i % 2 ? '#FFC533' : '#F79A1E'}" stroke-width="1.200" stroke-linejoin="round"/>`).join('')}</g><circle r="${r}" fill="url(#wS)" stroke="#E98A12" stroke-width="1"/></g>`;
+  const tw = (x, y, r, d) => `<path ${an('wtw', d)} d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z" fill="#FFD75E" stroke="#C98F1A" stroke-width=".5"/>`;
+  const moon = (x, y, q) => `<g transform="translate(${x} ${y}) scale(${q})"><path d="M6 -19A20 20 0 1 0 19 7A15.500 15.500 0 0 1 6 -19Z" fill="url(#wM)" stroke="#C99A2E" stroke-width="1.200" stroke-linejoin="round"/></g>`;
+  const drops = [[21, 0], [32, .45], [43, .9]].map(([x, d]) => `<path ${an('wdrop', -d + 's')} d="M${x} 47C${x + 4.600} 53 ${x + 3.600} 57.500 ${x} 57.500C${x - 3.600} 57.500 ${x - 4.600} 53 ${x} 47Z" fill="#3FA3F0" stroke="#1F6FB5" stroke-width=".8"/>`).join('');
+  const flakes = [[20, 0], [32, .9], [44, 1.8]].map(([x, d]) => `<g ${an('wfall', -d + 's')}><path transform="translate(${x} 53)" d="M0 -5V5M-4.300 -2.500L4.300 2.500M-4.300 2.500L4.300 -2.500" stroke="#5BB8F2" stroke-width="2" stroke-linecap="round"/></g>`).join('');
+  const line = (d, c, n) => `<path ${an('wblow', -n * .7 + 's')} d="${d}" fill="none" stroke="${c}" stroke-width="4.200" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const b = {
+    sun: sun(32, 32, 14.500), moon: moon(29, 33, 1.150) + tw(49, 17, 6, '-1s') + tw(55, 33, 3.500, '-2.200s'),
+    part: sun(41, 22, 11) + cloud(-1, 8, .95), partn: moon(42, 21, .8) + tw(57, 12, 3.500, '-1s') + cloud(-1, 8, .95),
+    cloud: cloud(17, -2, .72, 'wD') + cloud(-2, 7, .98), rain: cloud(0, -7, 1, 'wD') + drops, snow: cloud(0, -7) + flakes,
+    fog: cloud(0, -9) + line('M12 49H48', '#A9BBC9', 0) + line('M20 58H54', '#8FA5B6', 1),
+    wind: line('M6 24H36A8 8 0 1 0 28.500 13', '#6CC0E8', 0) + line('M6 35H50A8 8 0 1 1 42.500 46', '#3F9FD6', 1) + line('M6 46H26A6.500 6.500 0 1 1 20 55', '#6CC0E8', 2),
+    storm: cloud(0, -7, 1, 'wT') + `<path ${an('wzap', '-1s')} d="M34 36L22 51H31L27 63L43 46H34L39 36Z" fill="#FFD23C" stroke="#E08E0B" stroke-width="1.200" stroke-linejoin="round"/>`
+  }[k];
+  const g = (id, a, z, t = 'linear', x = 'x1="0" y1="0" x2="0" y2="1"') => `<${t}Gradient id="${id}" ${t === 'linear' ? x : ''}><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${z}"/></${t}Gradient>`;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" style="flex:none;overflow:visible;margin-top:-6px" aria-hidden="true"><defs>${g('wS', '#FFE36B', '#FFAE1F')}${g('wM', '#FFF2BF', '#F2C24E')}${g('wC', '#FFFFFF', '#BFD3E3')}${g('wD', '#DCE6EE', '#8FA8BC')}${g('wT', '#A9BACB', '#5F7488')}<radialGradient id="wG"><stop offset=".35" stop-color="#FFC533" stop-opacity=".45"/><stop offset="1" stop-color="#FFC533" stop-opacity="0"/></radialGradient></defs>${b}</svg>`;
 }
 async function getWx(force) {
   if (unit === 'off' || (!force && Date.now() - wxTry < 15 * 6e4)) return; wxTry = Date.now(); const { lat, lng } = loc;
@@ -401,7 +422,8 @@ function medal(hot, w) {
   return b;
 }
 /* The large faces, made to be read from across a room */
-const lines = x => x.replace(/ (h|min) (\d+ )/, ' $1<br>$2');
+/* Right after a prayer only the first unit shows, under the next prayer's name (.three .lo). The first unit is the focus: hours while there are any, then minutes, then seconds. The rest is small. */
+const lines = x => { const [a, ...b] = x.match(/\d+ \w+/g).map(p => p.split(' ')); return `<span class="hr${b.length ? '' : ' one'}${a[1] === 'h' && a[0].length > 1 ? ' two' : ''}${a[1] === 'min' ? ' mn' : ''}">${a[0]}<i>${a[1]}</i></span>${b.map(p => `<span class="lo">${p.join(' ')}</span>`).join('')}`; };
 function charm(x, y0, y, k) {   // one Ramadan or Eid ornament
   const o = worn === 'ramadan' ? fanus(x, y0 || y, y, k) : worn === 'qadr' ? fanus(x, y0 || y, y, k) : worn === 'adha' ? fanus(x, y0 || y, y, k, ['#2E7268', '#E2BE76', '#7A3448']) : worn === 'fitr' ? (y0 ? `<line x1="${x}" y1="${y0}" x2="${x}" y2="${y + 24}" stroke="${C.GOLD}" stroke-width="1.5"/>` : '') + crescent(x, y + 74 * k, 3.5 * k) + P(star(x + 12 * k, y + 74 * k, 15 * k), C.GOLD) : '';
   return y0 ? o : o.replace(/<line[^>]*>/, '');
@@ -415,13 +437,13 @@ function drawFace(s, extra, tar, fri) {
   const next = s.jum.find(y => y > n), past = s.jum.filter(y => y <= n).pop(), J = i === 2 && fri;
   const ht = s.hold ? (J && past) || t[i] : tgt || t[i];
   const sub = s.hold ? (ar ? '<span class="ar" style="font-size:36px;line-height:1.1">حان وقت الصلاة</span>' : 'Time to pray') : J ? 'Athan ' + hm(t[2])[0] : s.ram && i === 4 ? 'Iftar' : s.ram && i === 0 ? 'Suhoor ends' : '';
-  const nm = (k, a, e, g = 0) => { const A = k === 9 ? 'التراويح' : k === 2 && fri ? 'الجمعة' : NAR[k], E = k === 9 ? 'Taraweeh' : k === 2 && fri ? 'Jumu’ah' : NAMES[k]; return (en ? `<div style="font-size:${ar ? e * .72 : e}px;line-height:1.15">${E}</div>` : '') + (ar ? `<div class="ar" lang="ar" style="font-size:${en ? a * .72 : a}px${en ? ';line-height:1.15' : ''}">${A}</div>` : ''); };
+  const nm = (k, a, e, g = 0) => { const A = k === 9 ? 'التراويح' : k === 2 && fri ? 'الجمعة' : NAR[k], E = k === 9 ? 'Taraweeh' : k === 2 && fri ? 'Jumu’ah' : NAMES[k]; return (en ? `<div style="font-size:${ar ? e * .72 : e}px;line-height:1.15;padding:0 .12em;margin:0 -.12em">${E}</div>` : '') + (ar ? `<div class="ar" lang="ar" style="font-size:${en ? a * .72 : a}px${en ? ';line-height:1.15' : ''}">${A}</div>` : ''); };
   const at = (x, y, w, cls, st, b, hh) => `<div class="${cls}" style="left:${x}px;top:${y}px;width:${w}px;${hh ? `height:${hh}px;` : ''}${st}">${b}</div>`;
   const fitted = b => `<span data-fit style="display:inline-block">${b}</span>`;
   const time = (x, y, w, z) => at(x, y, w, 'now', `font-size:${z}px`, fitted($('time').innerHTML) + `<i class="ap">${hm(n)[1]}</i>`);
   const big = (z, a) => `<em style="font-size:${z}px">${hm(ht)[0]}<i style="font-size:${a}px">${hm(ht)[1]}</i></em>`;
   const hj = `<bdi class="ar" lang="ar">${h.d} ${MAR[h.m - 1]} ${h.y}</bdi>`, G2 = o => G(n, o), day = G2({ weekday: 'long' }), md = G2({ month: 'long', day: 'numeric' }), sh = G2({ weekday: 'long', month: 'short', day: 'numeric' });
-  const wv = (x, y, w) => wxFresh() ? at(x, y, w, 'w', 'justify-content:flex-end', wxIcon(skyIcon(wx.c, wx.d, wx.w), 72) + deg(wx.t)) : '';
+  const wv = (x, y, w) => wxFresh() ? at(x, y, w, 'w', 'justify-content:flex-end', wxIcon(skyIcon(wx.c, wx.d, wx.w), 84) + deg(wx.t)) : '';
   const ring = (x, y, k, hot) => `<svg style="left:0;top:0" width="1080" height="810" aria-hidden="true"><g transform="translate(${x} ${y}) scale(${k})">${medal(hot, k < .6 ? 1.7 : 1)}</g></svg>`;
   const nxName = s.nx === 2 && fri ? ['الجمعة', 'Jumu’ah'] : [NAR[s.nx], NAMES[s.nx]];
   const cd = (x, y) => at(x - 85, y - 60, 170, 'cd' + (s.hold ? ' three' : ''), '', `<div>${s.hold ? (ar ? `<div class="ar">${nxName[0]}</div>` : `<div class="e">${nxName[1]}</div>`) : ''}<div class="fleft">${lines(s.left)}</div></div>`, 120);
@@ -503,7 +525,7 @@ function playList(urls, my, ok, fail) {
 }
 let calling = 0, testing = false;
 /* What a prayer does when its time comes: the athan, a short sound, or nothing */
-function call(i) { const k = callOf(i); if (k === 'athan') athan(i); else if (SOUND[k]) chime(k); }
+function call(i) { const k = callOf(i); if (k === 'athan' || k === 'fajr') athan(i); else if (SOUND[k]) chime(k); }
 function athan(i, test) {
   if (Q.playing) mark(); Q.playing = Q.resume = false;   // the athan stops the surah, and it stays paused afterwards
   const my = ++token, n = now(); mode = 'athan'; calling = i; warn(false); A.pause(); testing = !!test;
@@ -512,7 +534,7 @@ function athan(i, test) {
   $('as').textContent = 'Loading athan'; $('astop').textContent = 'Stop athan'; $('start').hidden = true; if (test) $('athan').hidden = false; else show('clock'); drawClock(); fit();
   clearTimeout(timer); timer = setTimeout(endAthan, 8 * 6e4);
   const L = k => local[k] ? [local[k][0].u] : [FILES[k] + '.mp3'].concat(blobs[k] || []);
-  playList((i === 0 && !(have.fajr && !have.fajr.length) ? L('fajr').concat(L('athan')) : L('athan')), my, () => { $('as').textContent = 'Athan is playing'; },
+  playList((i === 0 && (test || callOf(0) === 'fajr') && !(have.fajr && !have.fajr.length) ? L('fajr').concat(L('athan')) : L('athan')), my, () => { $('as').textContent = 'Athan is playing'; },
     e => { $('as').textContent = e ? 'Sound is blocked. Tap close, then turn sound on' : 'Could not play the athan. Check it in Settings'; $('astop').textContent = 'Close'; if (!test) toast(`<span>${$('as').textContent.replace('Tap close, then turn sound on', 'Tap Stop athan, then turn sound on')}</span>`); clearTimeout(timer); timer = setTimeout(endAthan, 3 * 6e4); });
 }
 function endAthan() { clearTimeout(timer); if (mode !== 'athan') return; mode = 'none'; A.loop = false; $('athan').hidden = true; if (testing) { const p = panel; show('set'); if (p) openPanel(p); } else { show('clock'); drawClock(); } fit(); carryOn(); drawClock(); }
@@ -620,7 +642,7 @@ function drawSet() {
   $('aseg').innerHTML = [[1, 'Standard (Shafi)'], [2, 'Hanafi']].map(o => `<button type="button" data-v="${o[0]}" aria-pressed="${asrShadow === o[0]}">${o[1]}</button>`).join('');
   $('anote').textContent = asrShadow === 2 ? 'Hanafi Asr is later in the afternoon' : 'Standard is Shafi, Maliki and Hanbali';
   $('bseg').innerHTML = BG.map(o => `<button type="button" data-v="${o[0]}" aria-pressed="${theme === o[0]}"><i style="background:${o[2]}"></i>${o[1]}</button>`).join('');
-  $('each').innerHTML = FIVE.map(i => `<label>${show4.p !== 'en' ? `<span class="ar" lang="ar">${NAR[i]}</span>` : `<span class="e">${NAMES[i]}</span>`}<select data-i="${i}" aria-label="Sound at ${NAMES[i]}">${PLAY.map(o => `<option value="${o[0]}"${callOf(i) === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>`).join('');
+  $('each').innerHTML = FIVE.map(i => `<label>${show4.p !== 'en' ? `<span class="ar" lang="ar">${NAR[i]}</span>` : `<span class="e">${NAMES[i]}</span>`}<select data-i="${i}" aria-label="Sound at ${NAMES[i]}">${(i ? PLAY : [['fajr', 'Fajr athan'], ...PLAY]).map(o => `<option value="${o[0]}"${callOf(i) === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>`).join('');
   $('wseg').innerHTML = [['F', '°F'], ['C', '°C'], ['off', 'Off']].map(o => `<button type="button" data-v="${o[0]}" aria-pressed="${unit === o[0]}">${o[1]}</button>`).join('');
   $('bnote').textContent = festival() ? 'A Ramadan or Eid design is showing now' : theme === 'auto' ? 'Paper by day, dark from Maghrib to sunrise' : '';
   const t = times(now()), a = show4.p !== 'en';
